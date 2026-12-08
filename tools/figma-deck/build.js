@@ -349,7 +349,9 @@ if (chromeEnd === -1) {
 }
 const sharedCss = baseCss.slice(0, chromeEnd).replace(/\s+$/, '');
 
-const sharedFooter = between(indexHtml, /══ SHARED FOOTER/, /══ END SHARED FOOTER ══/, 'footer');
+// The hero photo credit belongs to the home page only.
+const sharedFooter = between(indexHtml, /══ SHARED FOOTER/, /══ END SHARED FOOTER ══/, 'footer')
+  .replace(/\s*<span class="footer__credit">[\s\S]*?<\/span><!-- \/credit -->/, '');
 
 // Same nav, but this is a separate page: in-page anchors must point back at
 // the home page. The hero's "Back to work" link covers the current-page case.
@@ -402,21 +404,21 @@ const html = `<!doctype html>
 <meta name="author" content="Luis Howin Maina">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://luishowin.github.io/portfolio.html">
-<meta name="theme-color" content="#F4F1EB">
+<meta name="theme-color" content="#F2F2EF">
 <meta name="color-scheme" content="light">
 
 <meta property="og:title" content="Graphic Design Portfolio | Luis Howin Maina" />
 <meta property="og:description" content="Seven client and personal identities: logo design, branding, packaging, print and web." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://luishowin.github.io/portfolio.html" />
-<meta property="og:image" content="https://luishowin.github.io/images/og-cover.jpg" />
+<meta property="og:image" content="https://luishowin.github.io/images/og-hey-luis.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:site_name" content="Luis Howin Maina" />
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Graphic Design Portfolio | Luis Howin Maina">
-<meta name="twitter:image" content="https://luishowin.github.io/images/og-cover.jpg">
+<meta name="twitter:image" content="https://luishowin.github.io/images/og-hey-luis.jpg">
 
 <link rel="icon" href="./images/icon.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -566,7 +568,7 @@ ${sharedNav}
         <ul class="deck-projects">
 ${projectList}
         </ul>
-        <a href="./index.html#work" class="deck-back">&larr; Back to work</a>
+        <a href="./index.html#labs" class="deck-back">&larr; Back to labs</a>
     </div>
 </section>
 

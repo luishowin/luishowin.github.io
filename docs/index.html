@@ -3,35 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luis Howin | Designer, Researcher &amp; Builder in Nairobi</title>
+    <title>Luis Howin | Designer &amp; Builder in Nairobi</title>
 
     <!-- Reveal motion is opt-in: without JS nothing on this page is hidden -->
     <script>document.documentElement.classList.add('js');</script>
 
-    <meta name="description" content="Personal site of Luis Howin, a designer, researcher and builder in Nairobi. Selected work, live experiments and field notes from a practice that takes interfaces, hardware and systems apart to see how they work.">
+    <meta name="description" content="Luis Howin, a designer and builder in Nairobi. Selected projects showing how different problems were solved through design, plus lab work across interfaces and hardware.">
     <meta name="author" content="Luis Howin Maina">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://luishowin.github.io/">
-    <meta name="theme-color" content="#F4F1EB">
+    <meta name="theme-color" content="#F2F2EF">
     <meta name="color-scheme" content="light">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Luis Howin | Designer, Researcher &amp; Builder in Nairobi" />
-    <meta property="og:description" content="A designer's laboratory: selected work, live experiments and field notes from Nairobi." />
+    <meta property="og:title" content="Luis Howin | Designer &amp; Builder in Nairobi" />
+    <meta property="og:description" content="Selected work and lab projects: different problems, solved through design." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://luishowin.github.io/" />
-    <meta property="og:image" content="https://luishowin.github.io/images/og-cover.jpg" />
+    <meta property="og:image" content="https://luishowin.github.io/images/og-hey-luis.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Luis Howin Maina seated in a wire chair in a bright studio, surrounded by plants, wooden blocks and vintage trunks." />
+    <meta property="og:image:alt" content="Hey I’m Luis, set in serif over a dimmed photo of design books." />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Luis Howin" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Luis Howin | Designer, Researcher &amp; Builder">
-    <meta name="twitter:description" content="A designer's laboratory: selected work, live experiments and field notes from Nairobi.">
-    <meta name="twitter:image" content="https://luishowin.github.io/images/og-cover.jpg">
+    <meta name="twitter:title" content="Luis Howin | Designer &amp; Builder">
+    <meta name="twitter:description" content="Selected work and lab projects: different problems, solved through design.">
+    <meta name="twitter:image" content="https://luishowin.github.io/images/og-hey-luis.jpg">
+    <meta name="twitter:image:alt" content="Hey I’m Luis, set in serif over a dimmed photo of design books.">
 
     <!-- Google Verification -->
     <meta name="google-site-verification" content="zlq15C0Z_9chty5WE0kbzpEM21qfeAABklnAyqR00Bk" />
@@ -45,6 +46,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+    <link rel="preload" as="image" type="image/webp"
+          imagesrcset="./images/hero-books-800.webp 800w, ./images/hero-books-1600.webp 1600w, ./images/hero-books-2400.webp 2400w"
+          imagesizes="100vw">
     <link rel="stylesheet" href="./css/base.css">
 
     <!-- Schema: Person -->
@@ -58,20 +62,21 @@
       "sameAs": [
         "https://www.linkedin.com/in/luishowin",
         "https://github.com/luishowin",
-        "https://beben.design"
+        "https://bebendesign.com"
       ],
-      "jobTitle": "Designer, Researcher & Builder",
-      "description": "Nairobi-based designer, researcher and builder. Founder of Beben Design. Works across UX research, UI, HMI, brand and front-end, with AI as a bench partner.",      "image": "https://luishowin.github.io/images/og-cover.jpg",
+      "jobTitle": "Designer & Builder",
+      "description": "Nairobi-based designer and builder. Founder of Beben Design. Works across UX research, UI, HMI, brand and front-end.",
+      "image": "https://luishowin.github.io/images/og-hey-luis.jpg",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Nairobi",
         "addressCountry": "KE"
       },
-      "knowsAbout": ["UX Research", "UI Design", "HMI Design", "Design Systems", "Prototyping", "Front-End Development", "Hardware Interfaces", "AI-assisted Development"],
+      "knowsAbout": ["UX Research", "UI Design", "HMI Design", "Design Systems", "Prototyping", "Front-End Development", "Hardware Interfaces"],
       "worksFor": {
         "@type": "Organization",
         "name": "Beben Design",
-        "url": "https://beben.design"
+        "url": "https://bebendesign.com"
       }
     }
     </script>
@@ -82,7 +87,7 @@
       "@type": "WebSite",
       "name": "Luis Howin",
       "url": "https://luishowin.github.io/",
-      "description": "Personal site of Luis Howin Maina, designer, researcher and builder based in Nairobi, Kenya.",
+      "description": "Personal site of Luis Howin Maina, designer and builder based in Nairobi, Kenya.",
       "publisher": {
         "@type": "Person",
         "name": "Luis Howin Maina",
@@ -97,23 +102,20 @@
            specific to this page's sections. */
 
         /* ══ HERO ══
-           Full viewport. Layer order bottom-to-top: photograph,
-           flat black overlay, dotted measurement grid, content.
-           The overlay is a single uniform fill (no gradient) and
-           its opacity was chosen from measured image data: the
-           photo's brightest patches reach relative luminance ~0.85,
-           which would leave paper-white type at under 2:1 without
-           it. At 0.54 the worst pixel behind any text measures
-           ≥4.6:1 for small mono details and ≈5:1 for the display
-           headline, on every crop tested (desktop, tablet, mobile). */
+           Photograph under a single flat black layer (no gradient),
+           content on top. The photo is bright (white book covers),
+           so the overlay is set to keep paper-white type ≥4.5:1 over
+           the brightest crop on every breakpoint. */
         .hero {
             position: relative;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
-            min-height: 100dvh;
+            justify-content: center;
+            min-height: calc(100vh - var(--nav-h));
+            min-height: calc(100svh - var(--nav-h));
             overflow: hidden;
             color: var(--paper);
+            background: var(--ink);
         }
         .hero__img {
             position: absolute;
@@ -122,283 +124,131 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 50% 34%;
+            object-position: 55% 60%;
         }
-        /* Flat translucent black layer above the photo, below grid
-           and copy. Pure #000 keeps the treatment honest; the photo
-           stays visible as a dusk-toned scene rather than going
-           fully dark. */
         .hero::before {
             content: "";
             position: absolute;
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: rgba(0, 0, 0, 0.54);
-        }
-        /* Dotted grid overlay: same dash-mask technique as base.css
-           .grid-bg, but drawn in paper ink so it reads against the
-           darkened photograph instead of disappearing into it.
-           Square cells guaranteed by using one shared cell size on
-           both axes. */
-        .hero::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-            background-image:
-                linear-gradient(to right,  rgba(244, 241, 235, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(244, 241, 235, 0.14) 1px, transparent 1px);
-            background-size: var(--grid-cell) var(--grid-cell);
-            -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 4px, transparent 4px 9px);
-                    mask-image: repeating-linear-gradient(to bottom, #000 0 4px, transparent 4px 9px);
+            background: rgba(10, 10, 10, 0.6);
         }
         .hero__content {
             position: relative;
-            z-index: 3;
+            z-index: 2;
             width: 100%;
-            max-width: var(--container);
-            margin-inline: auto;
-            padding-top: clamp(48px, 11vh, 110px);
-        }
-        /* All hero type runs in paper ink over the overlaid photo:
-           hierarchy comes from scale and tracking, not transparency,
-           and contrast is deterministic on every crop. */
-        .hero__eyebrow { color: rgba(244, 241, 235, 0.92); }
-        .hero__eyebrow b { color: #fff; font-weight: 600; }
-        .hero__title {
-            margin-top: var(--space-m);
-            font-size: min(var(--step-4), 10vh);
-            font-family: var(--font-display);
-            font-weight: 500;
-            line-height: 1.02;
-            letter-spacing: -0.01em;
-            color: var(--paper);
-        }
-        .hero__title span { display: block; }
-        .hero__title .l2 { margin-left: clamp(18px, 6vw, 104px); }
-        .hero__title .l3 { margin-left: clamp(36px, 12vw, 208px); font-style: italic; }
-
-        /* Bottom band: quote, attribution and the meta strip. */
-        .hero__bottom {
-            position: absolute;
-            left: 0; right: 0; bottom: 0;
-            z-index: 3;
-        }
-        .hero__bottom-inner {
             max-width: var(--container);
             margin-inline: auto;
             padding-inline: var(--gutter);
         }
-        .hero__quote {
-            max-width: 44ch;
-            margin-bottom: var(--space-m);
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: var(--step-1);
-            line-height: 1.45;
-            color: rgba(255, 255, 255, 0.96);
+        .hero__content {
+            padding-top: clamp(32px, 6vh, 80px);
+            padding-bottom: clamp(48px, 10vh, 112px);
         }
-        .hero__attr {
-            display: block;
-            margin-top: var(--space-2xs);
-            font-family: var(--font-mono);
-            font-style: normal;
-            font-size: var(--step--2);
-            font-weight: 500;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
+        .hero__eyebrow { margin-top: var(--space-l); color: rgba(255, 255, 255, 0.9); }
+        .hero__eyebrow b { color: #fff; font-weight: 600; }
+        .hero__title {
+            /* Capped by viewport height so three lines plus the copy
+               below always fit one screen, even on landscape phones. */
+            font-size: min(clamp(3rem, 1.2rem + 7.6vw, 8.6rem), 14vh);
+            line-height: 0.95;
+            letter-spacing: -0.015em;
+            color: #fff;
+        }
+        .hero__title > span { display: block; }
+        .hero__title .l3 { font-style: italic; }
+        .hero__lede {
+            margin-top: var(--space-s);
+            max-width: 46ch;
+            font-size: var(--step-1);
+            line-height: 1.5;
             color: rgba(255, 255, 255, 0.92);
         }
-        .hero__meta-row {
-            display: flex;
-            justify-content: space-between;
-            gap: var(--space-s);
-            border-top: 1px solid rgba(255, 255, 255, 0.42);
-            padding-block: var(--space-s);
+        .hero__lede a {
+            --banana: #FFE135;
             font-family: var(--font-mono);
-            font-size: var(--step--2);
+            font-size: 0.86em;
             font-weight: 500;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.94);
+            color: #fff;
+            border-bottom: 2px solid var(--banana);
+            transition: color var(--dur-fast) var(--ease-out);
         }
-        @media (prefers-reduced-motion: no-preference) {
-            .hero__meta-row .arr { animation: hero-nudge 2.4s var(--ease-out) infinite; display: inline-block; }
-            @keyframes hero-nudge {
-                0%, 100% { transform: translateY(0); }
-                50%      { transform: translateY(5px); }
-            }
-        }
-
-        /* ══ MANIFESTO ══ */
-        .manifesto__grid {
-            display: grid;
-            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-            gap: var(--space-xl);
-            align-items: start;
-        }
-        .manifesto__lede {
-            font-family: var(--font-display);
-            font-size: var(--step-3);
-            line-height: 1.18;
-            color: var(--ink);
-            max-width: 24ch;
-        }
-        .manifesto__body p { max-width: 52ch; }
-        .manifesto__body p + p { margin-top: 1em; }
-        .manifesto__sign {
-            margin-top: var(--space-l);
-            font-family: var(--font-mono);
-            font-size: var(--step--2);
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-        }
+        .hero__lede a:hover { color: var(--banana); }
 
         /* ══ SECTION INTROS ══ */
         .intro {
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            gap: var(--space-l);
+            gap: var(--space-s) var(--space-l);
             flex-wrap: wrap;
-            margin-top: var(--space-m);
         }
-        .intro h2 {
-            font-size: var(--step-3);
-            max-width: 22ch;
-        }
+        .intro h2 { font-size: var(--step-5); }
         .intro .sub {
             font-size: var(--step--1);
             color: var(--ink-mute);
-            max-width: 38ch;
-            padding-bottom: var(--space-2xs);
+            max-width: 40ch;
         }
 
-        /* ══ WORK: featured objects ══ */
-        .feature {
-            position: relative;
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: var(--gutter);
-            align-items: end;
-            margin-top: clamp(56px, 8vw, 110px);
-        }
-        .feature__text   { grid-column: 1 / 6; }
-        .feature__figure { grid-column: 6 / 13; }
-        .feature--flip .feature__figure { grid-column: 1 / 8; grid-row: 1; }
-        .feature--flip .feature__text   { grid-column: 8 / 13; grid-row: 1; }
-        .feature__num {
+        /* ══ WORK: problem / response pairs ══ */
+        .pr { margin-top: var(--space-xs); display: grid; gap: var(--space-2xs); max-width: 62ch; }
+        .pr p { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.55; }
+        .pr b {
             font-family: var(--font-mono);
             font-size: var(--step--2);
-            letter-spacing: 0.14em;
-            color: var(--signal);
-        }
-        .feature__meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-3xs) var(--space-s);
-            margin-top: var(--space-3xs);
-            font-family: var(--font-mono);
-            font-size: var(--step--2);
+            font-weight: 500;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--ink-mute);
-        }
-        .feature__title {
-            margin-block: var(--space-xs);
-            font-size: var(--step-3);
-        }
-        .feature__desc { max-width: 46ch; color: var(--ink-soft); }
-        .feature__tech {
-            margin-top: var(--space-s);
-            font-family: var(--font-mono);
-            font-size: var(--step--2);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-        }
-        .feature .figure img {
-            aspect-ratio: 3 / 2;
-            border: 1px solid var(--line);
-        }
-        /* Whole feature clickable via its title link */
-        .feature__stretch::after { content: ""; position: absolute; inset: 0; }
-
-        /* ══ ABOUT ══ */
-        .about__grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: var(--gutter);
-            align-items: start;
-        }
-        .about__portrait { grid-column: 1 / 6; }
-        .about__portrait img {
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            border: 1px solid var(--line);
-        }
-        .about__text { grid-column: 7 / 13; }
-        .about__text h2 {
-            font-size: var(--step-3);
-            margin-bottom: var(--space-m);
-        }
-        .about__text p { max-width: 52ch; }
-        .about__text p + p { margin-top: 1em; }
-        .about__facts {
-            margin-top: var(--space-l);
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--space-m);
+            margin-right: 0.5em;
         }
 
         /* ══ CONTACT ══ */
-        .contact__inner { max-width: 900px; }
+        .contact { background: #E8E8E5; color: var(--ink-soft); border-top: 1px solid var(--line); }
         .contact__title {
-            font-size: var(--step-4);
+            font-size: clamp(2.8rem, 1rem + 6.6vw, 7.4rem);
+            line-height: 0.98;
             max-width: 16ch;
-            margin-top: var(--space-m);
+            color: var(--ink);
         }
-        .contact__title em { font-style: italic; }
-        .contact__body {
-            margin-top: var(--space-m);
-            max-width: 52ch;
-        }
+        /* Signal at display size: ~4:1 on this grey, above the 3:1 large-text bar */
+        .contact__title em { display: block; color: var(--signal); }
+        .contact__body { margin-top: var(--space-m); max-width: 46ch; font-size: var(--step-1); color: var(--ink-soft); }
         .contact__actions {
             margin-top: var(--space-l);
             display: flex;
             gap: var(--space-s);
             flex-wrap: wrap;
-            align-items: center;
         }
-        .contact__email {
-            margin-top: var(--space-m);
-            font-family: var(--font-mono);
-            font-size: var(--step--1);
-            letter-spacing: 0.06em;
-            color: var(--ink-soft);
+        .contact .btn--primary { background: var(--signal); border-color: var(--signal); color: #fff; font-weight: 600; }
+        .contact .btn--primary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .copy-btn { font-family: var(--font-body); }
+        .btn__arr { display: inline-block; transition: transform var(--dur-fast) var(--ease-out); }
+        .btn:hover .btn__arr { transform: translate(2px, -2px); }
+        .copy-btn__icon { font-size: 1.05em; line-height: 1; }
+        .copy-btn.is-copied,
+        .copy-btn.is-copied:hover { background: var(--ink); border-color: var(--ink); }
+        .visually-hidden {
+            position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+            overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
         }
-        .contact__email a {
-            border-bottom: 1px solid var(--line-strong);
-            transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-        }
-        .contact__email a:hover { color: var(--signal); border-color: var(--signal); }
 
         /* ══ RESPONSIVE ══ */
-        @media (max-width: 980px) {
-            .manifesto__grid { grid-template-columns: 1fr; gap: var(--space-l); }
-            .feature,
-            .feature--flip { display: block; }
-            .feature__figure { margin-top: var(--space-m); }
-            .about__grid { display: block; }
-            .about__portrait { max-width: 420px; margin-bottom: var(--space-l); }
+        @media (max-width: 1023px) {
+            .hero__img { object-position: 60% 60%; }
         }
         @media (max-width: 640px) {
-            .hero__img { object-position: 62% 30%; }
-            .hero__quote { max-width: none; }
-            .hero__meta-row span:last-child { display: none; }
+            .hero__img { object-position: 64% 55%; }
+            .hero::before { background: rgba(10, 10, 10, 0.64); }
+            .contact__actions .btn { flex: 1 1 auto; justify-content: center; min-height: 48px; }
+        }
+        /* Short landscape screens: tighten the vertical rhythm */
+        @media (max-height: 520px) and (orientation: landscape) {
+            .hero__content { padding-top: var(--space-m); padding-bottom: var(--space-m); }
+            .hero__lede { display: none; }
         }
     </style>
 </head>
@@ -412,20 +262,16 @@
         <a href="/" class="nav__brand">Luis Howin</a>
         <ul class="nav__links">
             <li><a href="#work">Work</a></li>
-            <li><a href="#experiments">Experiments</a></li>
-            <li><a href="#notes">Notes</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#labs">Labs</a></li>
             <li><a href="#contact" class="btn btn--ghost">Contact</a></li>
         </ul>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu<span class="nav__plus" aria-hidden="true"></span></button>
     </div>
     <div class="nav__panel" id="nav-panel">
         <ul>
             <li><a href="#work"><span class="nav__num" aria-hidden="true">01</span>Work</a></li>
-            <li><a href="#experiments"><span class="nav__num" aria-hidden="true">02</span>Experiments</a></li>
-            <li><a href="#notes"><span class="nav__num" aria-hidden="true">03</span>Notes</a></li>
-            <li><a href="#about"><span class="nav__num" aria-hidden="true">04</span>About</a></li>
-            <li><a href="#contact"><span class="nav__num" aria-hidden="true">05</span>Contact</a></li>
+            <li><a href="#labs"><span class="nav__num" aria-hidden="true">02</span>Labs</a></li>
+            <li><a href="#contact"><span class="nav__num" aria-hidden="true">03</span>Contact</a></li>
         </ul>
     </div>
 </nav>
@@ -436,319 +282,209 @@
     <!-- ═══════════ HERO ═══════════ -->
     <header class="hero">
         <img class="hero__img"
-             src="./images/hero-construction-1600.jpg"
-             srcset="./images/hero-construction-800.jpg 800w, ./images/hero-construction-1600.jpg 1600w"
+             src="./images/hero-books-1600.jpg"
+             srcset="./images/hero-books-800.webp 800w, ./images/hero-books-1600.webp 1600w, ./images/hero-books-2400.webp 2400w"
              sizes="100vw"
-             width="1600" height="900"
-             alt="Scaffolding rising against a dusk sky, a structure halfway between plan and building."
+             width="1600" height="1067"
+             alt="A stack of design books on a sofa, Design for How People Think in the foreground and The Design of Everyday Things behind it."
              fetchpriority="high" decoding="async">
         <div class="hero__content">
-            <p class="mono hero__eyebrow" data-reveal><b>Luis Howin</b> · Nairobi · 01°17′S 036°49′E</p>
-            <h1 class="hero__title" data-reveal style="--reveal-delay:90ms">
-                <span class="l1">Make things.</span>
-                <span class="l2">Question things.</span>
-                <span class="l3">Build better ones.</span>
+            <h1 class="hero__title" data-reveal>
+                <span class="l1">Make things<span class="dot">.</span></span>
+                <span class="l2">Question things<span class="dot">.</span></span>
+                <span class="l3">Build better ones<span class="dot">.</span></span>
             </h1>
-        </div>
-        <div class="hero__bottom">
-            <div class="hero__bottom-inner">
-                <p class="hero__quote" data-reveal style="--reveal-delay:180ms">
-                    “Here’s to the crazy ones.”
-                    <span class="hero__attr">Apple, “Think Different”, 1997</span>
-                </p>
-                <div class="hero__meta-row">
-                    <span>Scroll <span class="arr">&#8595;</span></span>
-                    <span>A designer’s laboratory: work, experiments, field notes</span>
-                </div>
-            </div>
+            <p class="mono hero__eyebrow" data-reveal style="--reveal-delay:90ms"><b>Luis Howin</b> · Designer &amp; builder · Nairobi</p>
+            <p class="hero__lede" data-reveal style="--reveal-delay:180ms">
+                Different problems, solved through design: products, platforms and interfaces, from research to shipped code. Founder of <a href="https://bebendesign.com" target="_blank" rel="noopener">Beben&nbsp;Design</a>.
+            </p>
         </div>
     </header>
 
-    <!-- ═══════════ 01 MANIFESTO ═══════════ -->
-    <section class="section" id="manifesto" aria-labelledby="manifesto-h">
+    <!-- ═══════════ 01 WORK ═══════════
+         To add a project: copy one <article class="archive-row">,
+         rewrite title, problem/response, tags and link. -->
+    <section class="section" id="work" aria-labelledby="work-h">
         <div class="container">
-            <p class="section-label" data-reveal>Manifesto</p>
-            <div class="manifesto__grid" style="margin-top: var(--space-l);" data-reveal-group>
-                <h2 class="manifesto__lede" id="manifesto-h" data-reveal>
-                    Most of the world runs on momentum: things are the way they are because nobody stopped to ask.
-                </h2>
-                <div class="manifesto__body body-copy" data-reveal style="--reveal-delay:120ms">
-                    <p>I stop to ask. I’m a designer and researcher who works across interfaces, hardware and software: close enough to the metal to know what’s possible, close enough to people to know what’s actually needed.</p>
-                    <p>Taking systems apart to see how they hold together, then putting them back slightly differently and watching what happens: that habit became Beben Design, the studio I run in Nairobi. It also explains the experiments, the notes and the half-finished prototypes on this page. This site is less a portfolio than a record of what curiosity does when it gets workshop time.</p>
-                    <p class="manifesto__sign">Luis Howin · Nairobi</p>
-                </div>
+            <div class="intro" data-reveal-group>
+                <h2 class="display" id="work-h" data-reveal>Work</h2>
+                <p class="sub" data-reveal style="--reveal-delay:100ms">Seven problems, seven answers: a cross-section of projects from GitHub, each a different kind of problem and the design decision that answered it.</p>
+            </div>
+
+            <div class="archive archive--no-num" data-reveal-group>
+                <article class="archive-row" data-reveal>
+                    <div class="archive-row__inner">
+                        <div class="archive-row__body">
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://luishowin.github.io/lumino/" target="_blank" rel="noopener">Lumino</a></h3>
+                            <div class="pr">
+                                <p><b>Problem</b>STEM facts are easy to memorise and hard to use.</p>
+                                <p><b>Response</b>A learning adventure where each concept unlocks as a tool you need to progress.</p>
+                            </div>
+                        </div>
+                        <p class="archive-row__meta"><span>Education</span><span>Game UI</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/lumino/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                    </div>
+                </article>
+
+                <article class="archive-row" data-reveal>
+                    <div class="archive-row__inner">
+                        <div class="archive-row__body">
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://luishowin.github.io/avalanche-car-hire-preview/" target="_blank" rel="noopener">Avalanche Car Hire</a></h3>
+                            <div class="pr">
+                                <p><b>Problem</b>Customers asked for rates over the phone, one car at a time.</p>
+                                <p><b>Response</b>A browsable catalogue that puts vehicles and rates side by side before the call.</p>
+                            </div>
+                        </div>
+                        <p class="archive-row__meta"><span>Commerce</span><span>Catalogue</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/avalanche-car-hire-preview/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                    </div>
+                </article>
+
+                <article class="archive-row" data-reveal>
+                    <div class="archive-row__inner">
+                        <div class="archive-row__body">
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://hernextnetwork.com/" target="_blank" rel="noopener">HerNext Network</a></h3>
+                            <div class="pr">
+                                <p><b>Problem</b>A Pan-African institution with many programmes and no single front door.</p>
+                                <p><b>Response</b>A multi-page site on a gold and amber design system, built to grow programme by programme.</p>
+                            </div>
+                        </div>
+                        <p class="archive-row__meta"><span>Institution</span><span>Design system</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://hernextnetwork.com/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                    </div>
+                </article>
+
+                <article class="archive-row" data-reveal>
+                    <div class="archive-row__inner">
+                        <div class="archive-row__body">
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://luishowin.github.io/frontier-moto/" target="_blank" rel="noopener">Frontier Moto</a></h3>
+                            <div class="pr">
+                                <p><b>Problem</b>Riding knowledge in East Africa lives in group chats and memory.</p>
+                                <p><b>Response</b>A static knowledge base organised around routes, maintenance, gear and recovery.</p>
+                            </div>
+                        </div>
+                        <p class="archive-row__meta"><span>Information architecture</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/frontier-moto/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                    </div>
+                </article>
+
+                <article class="archive-row" data-reveal>
+                    <div class="archive-row__inner">
+                        <div class="archive-row__body">
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://github.com/luishowin/battmon" target="_blank" rel="noopener">Battmon</a></h3>
+                            <div class="pr">
+                                <p><b>Problem</b>Linux shows a battery percentage and little else.</p>
+                                <p><b>Response</b>A native GNOME app that charts level history, health, cycles and charge rate.</p>
+                            </div>
+                        </div>
+                        <p class="archive-row__meta"><span>Desktop app</span><span>Rust · GTK4</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://github.com/luishowin/battmon" target="_blank" rel="noopener">Repo <span class="arr">&#8599;</span></a></p>
+                    </div>
+                </article>
+
+                <article class="archive-row" data-reveal>
+                    <div class="archive-row__inner">
+                        <div class="archive-row__body">
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://github.com/luishowin/ida" target="_blank" rel="noopener">Ida</a></h3>
+                            <div class="pr">
+                                <p><b>Problem</b>Finding a file, opening an app and asking a question are three different places.</p>
+                                <p><b>Response</b>One keyboard-first command surface: find, launch, ask.</p>
+                            </div>
+                        </div>
+                        <p class="archive-row__meta"><span>Interaction</span><span>Rust · GNOME</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://github.com/luishowin/ida" target="_blank" rel="noopener">Repo <span class="arr">&#8599;</span></a></p>
+                    </div>
+                </article>
+
+                <article class="archive-row" data-reveal>
+                    <div class="archive-row__inner">
+                        <div class="archive-row__body">
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://github.com/luishowin/sprite" target="_blank" rel="noopener">Sprite</a></h3>
+                            <div class="pr">
+                                <p><b>Problem</b>Visitors leave before they find what they came for.</p>
+                                <p><b>Response</b>An expressive guide character that answers first, in a dependency-free widget.</p>
+                            </div>
+                        </div>
+                        <p class="archive-row__meta"><span>Conversational UI</span><span>Character</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://github.com/luishowin/sprite" target="_blank" rel="noopener">Repo <span class="arr">&#8599;</span></a></p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- ═══════════ 02 WORK ═══════════ -->
-    <section class="section grid-bg rule-top" id="work" aria-labelledby="work-h">
+    <!-- ═══════════ 02 LABS ═══════════ -->
+    <section class="section rule-top" id="labs" aria-labelledby="labs-h">
         <div class="container">
-            <p class="section-label" data-reveal>Selected Work</p>
             <div class="intro" data-reveal-group>
-                <h2 class="display" id="work-h" data-reveal>The archive.</h2>
-                <p class="sub" data-reveal style="--reveal-delay:100ms">Objects from the archive rather than a highlight reel: client work and studio projects, most with their process documented.</p>
+                <h2 class="display" id="labs-h" data-reveal>Labs</h2>
+                <p class="sub" data-reveal style="--reveal-delay:100ms">Case studies, live prototypes and the tooling behind them.</p>
             </div>
 
-            <!-- W·01: Moto Digital Dash -->
-            <article class="feature" data-reveal-group>
-                <div class="feature__text" data-reveal>
-                    <p class="feature__num">W·01</p>
-                    <p class="feature__meta"><span>Embedded HMI</span><span>2025 → ongoing</span></p>
-                    <h3 class="feature__title"><a class="feature__stretch" href="./moto_digital_dash.html">Moto Digital Dash</a></h3>
-                    <p class="feature__desc">A glanceable, safety-critical dashboard for a four-inch circular OLED on an ESP32, built for sunlight, vibration, gloves and rain. Every pixel has to earn its place at 80&nbsp;km/h.</p>
-                    <p class="feature__tech">Role: research · UI · interaction &nbsp;/&nbsp; Platform: ESP32 + circular OLED</p>
-                    <p class="feature__tech" style="margin-top: var(--space-2xs);"><a class="arrow-link" href="./moto_digital_dash.html">Open case study <span class="arr">&#8594;</span></a></p>
-                </div>
-                <figure class="figure feature__figure" data-reveal="clip" style="--reveal-delay:120ms">
-                    <img src="./images/dash.jpg"
-                         width="720" height="491"
-                         alt="Hand-drawn pencil sketch of a circular motorcycle dashboard on graph paper, speedometer marked 56 km/h."
-                         loading="lazy" decoding="async">
-                    <figcaption>Fig. W·01a: first principles, graph paper</figcaption>
-                </figure>
-            </article>
-
-            <!-- W·02: Trek Watch 91 -->
-            <article class="feature feature--flip" data-reveal-group>
-                <div class="feature__text" data-reveal>
-                    <p class="feature__num">W·02</p>
-                    <p class="feature__meta"><span>Wearable UI</span><span>2025</span></p>
-                    <h3 class="feature__title"><a class="feature__stretch" href="./tw91.html">Trek Watch 91</a></h3>
-                    <p class="feature__desc">A text-first interface for a hiking watch that runs weeks on a small cell. No touch, no gestures: a crown, two buttons, and nine actions you can find without looking. The hardware prototype exists too.</p>
-                    <p class="feature__tech">Role: UI · interaction · hardware &nbsp;/&nbsp; Output: monochrome LCD · piezo · LED</p>
-                    <p class="feature__tech" style="margin-top: var(--space-2xs);"><a class="arrow-link" href="./tw91.html">Open case study <span class="arr">&#8594;</span></a></p>
-                </div>
-                <figure class="figure feature__figure" data-reveal="clip" style="--reveal-delay:120ms">
-                    <img src="./images/tui-1280.jpg"
-                         width="1280" height="681"
-                         alt="Watch interface concept: hexagonal tiles for stopwatch, timer, pace, alarms, vitals and compass over a cold mountain landscape."
-                         loading="lazy" decoding="async">
-                    <figcaption>Fig. W·02a: interface concept, hex lattice</figcaption>
-                </figure>
-            </article>
-
-            <!-- Archive rows: smaller objects -->
-            <div class="archive" data-reveal-group style="margin-top: clamp(64px, 9vw, 128px);">
+            <div class="archive archive--no-num" data-reveal-group>
                 <article class="archive-row" data-reveal>
                     <div class="archive-row__inner">
-                        <p class="archive-row__num">W·03</p>
                         <div class="archive-row__body">
-                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://beben.design" target="_blank" rel="noopener">Sprite</a></h3>
-                            <p class="archive-row__desc">A small AI guide living on beben.design that answers before visitors have to dig through menus.</p>
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="./moto_digital_dash.html">Moto Digital Dash</a></h3>
+                            <p class="archive-row__desc">A glanceable dashboard for a four-inch circular OLED on an ESP32, built for sunlight, vibration and gloves.</p>
                         </div>
-                        <p class="archive-row__meta"><span>Conversational UI</span><span>Ongoing</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="https://beben.design" target="_blank" rel="noopener">Visit <span class="arr">&#8594;</span></a></p>
+                        <p class="archive-row__meta"><span>Embedded HMI</span><span>Case study</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="./moto_digital_dash.html">Read <span class="arr">&#8594;</span></a></p>
                     </div>
                 </article>
 
                 <article class="archive-row" data-reveal>
                     <div class="archive-row__inner">
-                        <p class="archive-row__num">W·04</p>
                         <div class="archive-row__body">
-                            <h3 class="archive-row__title"><a class="archive-row__link" href="./portfolio.html">Branding &amp; Print</a></h3>
-                            <p class="archive-row__desc">Seven identities across logo, packaging, print and web: Nanyuki Holiday Home to Queens of the Dust.</p>
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="./tw91.html">Trek Watch 91</a></h3>
+                            <p class="archive-row__desc">A text-first hiking-watch interface: a crown, two buttons and nine actions you can find without looking.</p>
                         </div>
-                        <p class="archive-row__meta"><span>Identity</span><span>2024–2026</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="./portfolio.html">Open deck <span class="arr">&#8594;</span></a></p>
+                        <p class="archive-row__meta"><span>Wearable UI</span><span>Case study</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="./tw91.html">Read <span class="arr">&#8594;</span></a></p>
                     </div>
                 </article>
 
                 <article class="archive-row" data-reveal>
                     <div class="archive-row__inner">
-                        <p class="archive-row__num">W·05</p>
-                        <div class="archive-row__body">
-                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://beben.design" target="_blank" rel="noopener">Beben Design</a></h3>
-                            <p class="archive-row__desc">The studio I founded in Nairobi: careful thinking and disciplined craft, applied to other people’s hard problems.</p>
-                        </div>
-                        <p class="archive-row__meta"><span>Studio</span><span>Founder</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="https://beben.design" target="_blank" rel="noopener">Visit <span class="arr">&#8594;</span></a></p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════ 03 EXPERIMENTS ═══════════ -->
-    <section class="section rule-top" id="experiments" aria-labelledby="exp-h">
-        <div class="container">
-            <p class="section-label" data-reveal>Experiments</p>
-            <div class="intro" data-reveal-group>
-                <h2 class="display" id="exp-h" data-reveal>Where curiosity goes when the client work is done.</h2>
-                <p class="sub" data-reveal style="--reveal-delay:100ms">Unfinished by design; the status is part of the record.</p>
-            </div>
-
-            <div class="archive" data-reveal-group>
-                <article class="archive-row" data-reveal>
-                    <div class="archive-row__inner">
-                        <p class="archive-row__num">EXP·01</p>
                         <div class="archive-row__body">
                             <h3 class="archive-row__title"><a class="archive-row__link" href="./watchdemo.html">TRWATCH Emulator</a></h3>
-                            <p class="archive-row__desc">A 128×64 blue-OLED watch face running in the browser, emulating the <a href="./tw91.html">Trek Watch 91</a> interface. Buttons, alarms and all.</p>
+                            <p class="archive-row__desc">The Trek Watch 91 face running in the browser on a 128×64 blue OLED. Buttons, alarms and all.</p>
                         </div>
-                        <p class="archive-row__meta"><span>Hardware / Simulation</span><span class="status">● Live</span></p>
+                        <p class="archive-row__meta"><span>Simulation</span><span class="status">● Live</span></p>
                         <p class="archive-row__cta"><a class="arrow-link" href="./watchdemo.html">Run it <span class="arr">&#8594;</span></a></p>
                     </div>
                 </article>
 
                 <article class="archive-row" data-reveal>
                     <div class="archive-row__inner">
-                        <p class="archive-row__num">EXP·02</p>
                         <div class="archive-row__body">
-                            <h3 class="archive-row__title"><a class="archive-row__link" href="./portfolio.html">Figma &#8594; Static Pipeline</a></h3>
-                            <p class="archive-row__desc">Node scripts that rebuild an entire design deck straight out of a Figma frame: layout, type and assets included.</p>
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="./portfolio.html">Branding &amp; Print</a></h3>
+                            <p class="archive-row__desc">Seven identities across logo, packaging, print and web, rebuilt straight out of Figma by a small Node pipeline.</p>
                         </div>
-                        <p class="archive-row__meta"><span>Tooling</span><span class="status">● In use</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="./portfolio.html">See output <span class="arr">&#8594;</span></a></p>
-                    </div>
-                </article>
-
-                <article class="archive-row" data-reveal>
-                    <div class="archive-row__inner">
-                        <p class="archive-row__num">EXP·03</p>
-                        <div class="archive-row__body">
-                            <h3 class="archive-row__title">Local AI Workflows</h3>
-                            <p class="archive-row__desc">Designing with models as a bench partner: taste stays human, execution gets delegated. Most of this site was built that way.</p>
-                        </div>
-                        <p class="archive-row__meta"><span>AI / Software</span><span class="status">● Ongoing</span></p>
-                        <p class="archive-row__cta"><span class="mono">No link yet</span></p>
-                    </div>
-                </article>
-
-                <article class="archive-row" data-reveal>
-                    <div class="archive-row__inner">
-                        <p class="archive-row__num">EXP·04</p>
-                        <div class="archive-row__body">
-                            <h3 class="archive-row__title">Habit</h3>
-                            <p class="archive-row__desc">A tracking experiment about streaks, honesty and missing data.</p>
-                        </div>
-                        <p class="archive-row__meta"><span>Software</span><span>○ Paused</span></p>
-                        <p class="archive-row__cta"><span class="mono">Paused</span></p>
-                    </div>
-                </article>
-
-                <article class="archive-row" data-reveal>
-                    <div class="archive-row__inner">
-                        <p class="archive-row__num">EXP·05</p>
-                        <div class="archive-row__body">
-                            <h3 class="archive-row__title">Something OS</h3>
-                            <p class="archive-row__desc">An operating-system concept for people who read manuals for fun.</p>
-                        </div>
-                        <p class="archive-row__meta"><span>Interface</span><span>○ Shelved</span></p>
-                        <p class="archive-row__cta"><span class="mono">Shelved</span></p>
+                        <p class="archive-row__meta"><span>Identity</span><span>Tooling</span></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="./portfolio.html">Open deck <span class="arr">&#8594;</span></a></p>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- ═══════════ 04 NOTES ═══════════ -->
-    <section class="section grid-bg rule-top" id="notes" aria-labelledby="notes-h">
+    <!-- ═══════════ 03 CONTACT ═══════════ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-h">
         <div class="container">
-            <p class="section-label" data-reveal>Notes</p>
-            <div class="intro" data-reveal-group>
-                <h2 class="display" id="notes-h" data-reveal>Field notes.</h2>
-                <p class="sub" data-reveal style="--reveal-delay:100ms">Short entries written while building, filed as they happen, no editorial calendar.</p>
-            </div>
-
-            <div style="margin-top: var(--space-xl);" data-reveal-group>
-                <!-- To add a note: copy one <article class="note"> block,
-                     bump the N·xx number, keep it honest. Link out later
-                     if a note earns a page of its own. -->
-                <article class="note" data-reveal>
-                    <div class="note__meta">
-                        <span>N·01</span>
-                        <span>Research</span>
-                    </div>
-                    <div class="note__excerpt">
-                        <h3 class="note__title">The gap is the job</h3>
-                        <p>People ignore design that ignores people. Most research is just paying attention to the space between how humans actually behave and how systems expect them to, then closing that gap on purpose instead of by accident.</p>
-                    </div>
-                </article>
-
-                <article class="note" data-reveal>
-                    <div class="note__meta">
-                        <span>N·02</span>
-                        <span>AI</span>
-                    </div>
-                    <div class="note__excerpt">
-                        <h3 class="note__title">Taste doesn’t compile</h3>
-                        <p>Delegating execution to a model only works if the decisions are already made. The taste, the empathy, the “why does this feel wrong” instinct: that part doesn’t delegate. It just moves earlier in the process.</p>
-                    </div>
-                </article>
-
-                <article class="note" data-reveal>
-                    <div class="note__meta">
-                        <span>N·03</span>
-                        <span>Process</span>
-                    </div>
-                    <div class="note__excerpt">
-                        <h3 class="note__title">Kilometre five</h3>
-                        <p>Most ideas arrive somewhere around kilometre five of a run. Running isn’t a break from the work; it’s where the work untangles itself.</p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════ ABOUT ═══════════ -->
-    <section class="section rule-top" id="about" aria-labelledby="about-h">
-        <div class="container">
-            <p class="section-label" data-reveal>About</p>
-            <div class="about__grid" style="margin-top: var(--space-l);" data-reveal-group>
-                <figure class="figure about__portrait" data-reveal="clip">
-                    <img src="./images/hero-studio-1200.webp"
-                         width="1200" height="675"
-                         alt="Luis Howin seated in a wire chair among potted plants, wooden blocks, vintage trunks and a floor lamp in his studio."
-                         loading="lazy" decoding="async">
-                    <figcaption>The author, in the studio</figcaption>
-                </figure>
-                <div class="about__text">
-                    <h2 class="display" id="about-h" data-reveal>I’m Luis.</h2>
-                    <div class="body-copy" data-reveal style="--reveal-delay:100ms">
-                        <p>Designer, researcher, builder: founder of Beben Design in Nairobi. I like taking things apart to understand how they work, then building something slightly different and seeing whether it holds up.</p>
-                        <p>The range runs from <a href="./moto_digital_dash.html">motorcycle dashboards</a> and <a href="./tw91.html">watch interfaces</a> to brand systems, websites and the occasional operating-system concept. The common thread is always the same: research first, prototype early, ship it, then keep adjusting while real people use it.</p>
-                    </div>
-                    <dl class="meta-list about__facts" data-reveal style="--reveal-delay:160ms">
-                        <div>
-                            <dt>Based</dt>
-                            <dd>Nairobi, Kenya · UTC+3</dd>
-                        </div>
-                        <div>
-                            <dt>Working across</dt>
-                            <dd>UX research · UI · HMI · Brand · Web · Front-end</dd>
-                        </div>
-                        <div>
-                            <dt>Currently exploring</dt>
-                            <dd>Local AI · Hardware interfaces · Design systems</dd>
-                        </div>
-                        <div>
-                            <dt>Elsewhere</dt>
-                            <dd><a href="https://github.com/luishowin" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/luishowin" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://beben.design" target="_blank" rel="noopener">beben.design</a></dd>
-                        </div>
-                    </dl>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══════════ CONTACT ═══════════ -->
-    <section class="section grid-bg rule-top" id="contact" aria-labelledby="contact-h">
-        <div class="container contact__inner">
-            <p class="section-label" data-reveal>Contact</p>
-            <h2 class="display contact__title" id="contact-h" data-reveal>
-                Got something that doesn’t fit neatly into a brief? <em>Good.</em>
-            </h2>
-            <p class="contact__body lede" data-reveal style="--reveal-delay:100ms">
-                Unusual products, stubborn problems, experiments that need a designer who reads datasheets: that’s the good stuff. Tell me what you’re actually trying to build.
+            <h2 class="display contact__title" id="contact-h" data-reveal>Got a stubborn problem? <em>Good.</em></h2>
+            <p class="contact__body" data-reveal style="--reveal-delay:100ms">
+                Tell me what you’re trying to build. Replies from Nairobi, usually within a day.
             </p>
             <div class="contact__actions" data-reveal style="--reveal-delay:160ms">
-                <a class="btn btn--primary" href="mailto:howin329@gmail.com">Let’s talk <span aria-hidden="true">&#8594;</span></a>
-                <a class="btn btn--ghost" href="https://beben.design/contact/" target="_blank" rel="noopener">Via Beben Design</a>
+                <button class="btn btn--primary copy-btn" type="button" data-copy="hello.beben.design@gmail.com" aria-describedby="copy-hint">
+                    <span class="copy-btn__label">hello.beben.design@gmail.com</span>
+                    <span class="copy-btn__icon" aria-hidden="true">&#10697;</span>
+                </button>
+                <span class="visually-hidden" id="copy-hint">Copies the email address to your clipboard</span>
+                <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+                <a class="btn btn--ghost" href="https://bebendesign.com/contact/" target="_blank" rel="noopener">Via Beben Design <span class="btn__arr" aria-hidden="true">&#8599;</span></a>
             </div>
-            <p class="contact__email" data-reveal style="--reveal-delay:220ms">
-                howin329@gmail.com. Replies from Nairobi, usually within a day.
-            </p>
         </div>
     </section>
 
@@ -758,8 +494,9 @@
 <footer class="footer">
     <div class="container">
         <div class="footer__inner">
-            <span>&copy; 2026 Luis Howin Maina · Nairobi, 01°17′S 036°49′E</span>
-            <span><a href="https://github.com/luishowin" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/luishowin" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://beben.design" target="_blank" rel="noopener">Beben Design</a></span>
+            <span>&copy; 2026 Luis Howin Maina · Nairobi</span>
+            <span class="footer__credit">Hero photo by <a href="https://unsplash.com/@karlsolano?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Karl Solano</a> on <a href="https://unsplash.com/photos/white-and-green-labeled-book-TIdPQxsAKmM?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></span><!-- /credit -->
+            <span><a href="https://github.com/luishowin" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/luishowin" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://bebendesign.com" target="_blank" rel="noopener">Beben Design</a></span>
         </div>
     </div>
 </footer>

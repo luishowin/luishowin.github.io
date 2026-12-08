@@ -72,7 +72,7 @@
             /* If the viewport grows past the mobile breakpoint while
                the menu is open, close it so it can never linger as an
                invisible overlay over the desktop nav. */
-            var desktop = window.matchMedia('(min-width: 821px)');
+            var desktop = window.matchMedia('(min-width: 641px)');
             var onDesktop = function (mq) {
                 if (mq.matches) { setOpen(false); }
             };
@@ -88,6 +88,60 @@
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
     }
+
+    /* ── Click to copy ([data-copy]) ──────────────────────────
+       Copies the attribute's value, swaps the label to "Copied"
+       for a moment and announces it through a polite live region.
+       Falls back to execCommand where the async Clipboard API is
+       unavailable (older browsers, non-secure origins). */
+    var legacyCopy = function (text) {
+        return new Promise(function (resolve, reject) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+            document.body.removeChild(ta);
+            if (ok) { resolve(); } else { reject(); }
+        });
+    };
+    var copyText = function (text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text)
+                .catch(function () { return legacyCopy(text); });
+        }
+        return legacyCopy(text);
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+        var label = btn.querySelector('.copy-btn__label') || btn;
+        var original = label.textContent;
+        var status = document.querySelector('[data-copy-status]');
+        var timer;
+        btn.addEventListener('click', function () {
+            var value = btn.getAttribute('data-copy');
+            /* Hold the width so the shorter label doesn't jolt the row */
+            btn.style.minWidth = btn.offsetWidth + 'px';
+            copyText(value).then(function () {
+                label.textContent = 'Copied to clipboard';
+                btn.classList.add('is-copied');
+                if (status) { status.textContent = value + ' copied to clipboard'; }
+            }, function () {
+                label.textContent = value;
+                if (status) { status.textContent = 'Copy failed. The address is ' + value; }
+            });
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                label.textContent = original;
+                btn.classList.remove('is-copied');
+                btn.style.minWidth = '';
+                if (status) { status.textContent = ''; }
+            }, 2200);
+        });
+    });
 
     /* ── Reveal on enter ──────────────────────────────────────── */
     var revealed = document.querySelectorAll('[data-reveal]');

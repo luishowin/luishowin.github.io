@@ -17,21 +17,21 @@
 <meta name="author" content="Luis Howin Maina">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://luishowin.github.io/portfolio.html">
-<meta name="theme-color" content="#F4F1EB">
+<meta name="theme-color" content="#F2F2EF">
 <meta name="color-scheme" content="light">
 
 <meta property="og:title" content="Graphic Design Portfolio | Luis Howin Maina" />
 <meta property="og:description" content="Seven client and personal identities: logo design, branding, packaging, print and web." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://luishowin.github.io/portfolio.html" />
-<meta property="og:image" content="https://luishowin.github.io/images/og-cover.jpg" />
+<meta property="og:image" content="https://luishowin.github.io/images/og-hey-luis.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:site_name" content="Luis Howin Maina" />
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Graphic Design Portfolio | Luis Howin Maina">
-<meta name="twitter:image" content="https://luishowin.github.io/images/og-cover.jpg">
+<meta name="twitter:image" content="https://luishowin.github.io/images/og-hey-luis.jpg">
 
 <link rel="icon" href="./images/icon.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,19 +60,18 @@
    LUIS HOWIN: SHARED DESIGN SYSTEM v2
    ───────────────────────────────────────────────────────────────
    One stylesheet for every page of the site: tokens, reset,
-   typography, navigation, footer, buttons, the dotted grid
-   background and the reveal-motion system.
+   typography, navigation, footer, buttons and the reveal-motion
+   system.
 
    tools/figma-deck/build.js slices everything between the two ══
    CHROME sentinels below into docs/portfolio.html when the deck
    is rebuilt, so keep those markers exactly where they are.
 
    Design language:
-   · paper + ink editorial palette, one restrained signal accent
+   · ash-white ground, onyx ink, one signal red (#F60041)
    · sharp rectangular geometry everywhere
    · the ONLY rounded elements are pill buttons
-   · no gradients, shadows or glow anywhere; blur appears only in
-     the navigation bar, as a quiet translucent material
+   · no gradients, shadows, glow or blur anywhere
    ═══════════════════════════════════════════════════════════════ */
 
 /* ══ SHARED CHROME v2 ══ */
@@ -80,29 +79,23 @@
 /* ── 1. TOKENS ─────────────────────────────────────────────── */
 :root {
     /* Surfaces */
-    --paper: #F4F1EB;            /* warm off-white page ground        */
-    --paper-soft: #ECE8E0;       /* recessed panels, figure mats      */
-    --ink: #191712;              /* near-black warm ink               */
-    --ink-soft: rgba(25, 23, 18, 0.74);
-    /* 0.64 is the lowest alpha that keeps ≥4.5:1 on paper; do not lighten */
-    --ink-mute: rgba(25, 23, 18, 0.64);
+    --paper: #F2F2EF;            /* ash white page ground             */
+    --paper-soft: #E7E7E3;       /* recessed panels, figure mats      */
+    --ink: #121212;              /* onyx                              */
+    --ink-soft: rgba(18, 18, 18, 0.78);
+    /* 0.66 keeps ≥4.5:1 on ash white; do not lighten */
+    --ink-mute: rgba(18, 18, 18, 0.66);
 
     /* Lines */
-    --line: rgba(25, 23, 18, 0.16);
-    --line-strong: rgba(25, 23, 18, 0.42);
-    /* Dotted measurement grid. Kept deliberately faint: it should
-       read as a technical reference system, not decoration. */
-    --line-grid: rgba(25, 23, 18, 0.09);
+    --line: rgba(18, 18, 18, 0.14);
+    --line-strong: rgba(18, 18, 18, 0.40);
 
-    /* Navigation surface. Solid paper is the fallback; browsers
-       with backdrop-filter upgrade to the translucent blend. */
-    --nav-bg: rgba(244, 241, 235, 0.76);
-    --nav-bg-scrolled: rgba(244, 241, 235, 0.86);
-    --nav-blur: 14px;
 
-    /* Signal. Used sparingly: numbers, marks, active states. */
-    --signal: #A63B00;           /* text-safe burnt orange, 6.5:1     */
-    --signal-ink: #191712;
+    /* Signal. #F60041 is ~3.7:1 on ash white: fine for large type,
+       fills and marks. Small text uses the deeper --signal-text. */
+    --signal: #F60041;
+    --signal-text: #C70035;      /* ≥5.5:1 on ash white               */
+    --signal-ink: #121212;
 
     /* Type families */
     --font-display: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -139,7 +132,6 @@
     --container: 1240px;
     --container-text: 720px;
     --gutter: clamp(20px, 4vw, 56px);
-    --grid-cell: clamp(52px, 6.5vw, 88px);   /* dotted grid pitch   */
 
     /* Motion */
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -155,7 +147,7 @@
     --color-text-muted: var(--ink-mute);
     --color-border: var(--line);
     --color-border-strong: var(--line-strong);
-    --accent-text: var(--signal);
+    --accent-text: var(--signal-text);
     --font-title: var(--font-display);
     --radius-sm: 999px;   /* deck chips resolve to pills now */
 }
@@ -257,7 +249,7 @@ main { counter-reset: section; }
 }
 .section-label::before {
     content: counter(section, decimal-leading-zero);
-    color: var(--signal);
+    color: var(--signal-text);
     font-weight: 600;
 }
 .section-label::after {
@@ -277,26 +269,6 @@ main { counter-reset: section; }
 }
 
 .section { padding-block: var(--space-2xl); position: relative; }
-
-/* Dotted measurement grid. A pseudo-element paints solid hairlines
-   in both directions, then a repeating mask turns them into dashes,
-   which is what makes them read as dotted rather than ruled. */
-.grid-bg { position: relative; isolation: isolate; }
-.grid-bg > * { position: relative; z-index: 1; }
-.grid-bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(to right,  var(--line-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--line-grid) 1px, transparent 1px);
-    background-size: var(--grid-cell) var(--grid-cell);
-    background-position: center top;
-    -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 4px, transparent 4px 9px);
-            mask-image: repeating-linear-gradient(to bottom, #000 0 4px, transparent 4px 9px);
-}
 
 /* Hairline rules between stacked sections that share a background */
 .rule-top { border-top: 1px solid var(--line); }
@@ -328,13 +300,14 @@ main { counter-reset: section; }
     border-color: var(--ink);
 }
 .btn--primary:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+.btn--ghost:hover,
+.nav .btn--ghost[aria-current="true"] { border-color: var(--ink); }
 
 .btn--ghost {
     background: transparent;
     color: var(--ink);
     border-color: var(--line-strong);
 }
-.btn--ghost:hover { border-color: var(--ink); }
 
 /* Text-only arrow link used across archive rows */
 .arrow-link {
@@ -350,41 +323,17 @@ main { counter-reset: section; }
     transition: color var(--dur-fast) var(--ease-out);
 }
 .arrow-link .arr { transition: transform var(--dur-fast) var(--ease-out); }
-.arrow-link:hover { color: var(--signal); }
+.arrow-link:hover { color: var(--signal-text); }
 .arrow-link:hover .arr { transform: translateX(4px); }
 
 /* ── 6. NAVIGATION ─────────────────────────────────────────── */
-/* A translucent blurred bar: one physical layer floating above
-   the page. Solid paper is declared first as the fallback; the
-   @supports block upgrades it where backdrop-filter exists, so
-   the site stays fully usable if blur is unsupported. */
+/* A solid, opaque bar: the page ground colour with a hairline. */
 .nav {
     position: sticky;
     top: 0;
     z-index: 50;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav {
-        background: var(--nav-bg);
-        -webkit-backdrop-filter: blur(var(--nav-blur));
-        backdrop-filter: blur(var(--nav-blur));
-    }
-    /* Once content scrolls underneath, raise the opacity a touch
-       so links keep their contrast over busy photography. */
-    .nav.is-scrolled {
-        background: var(--nav-bg-scrolled);
-    }
-}
-/* Honour reduced-transparency preferences with the solid surface. */
-@media (prefers-reduced-transparency: reduce) {
-    .nav,
-    .nav.is-scrolled {
-        background: var(--paper);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
 }
 
 .nav__inner {
@@ -413,14 +362,14 @@ main { counter-reset: section; }
 }
 .nav__brand sup {
     font-size: 0.62em;
-    color: var(--signal);
+    color: var(--signal-text);
     margin-left: 2px;
 }
 
 .nav__links {
     display: flex;
     align-items: center;
-    gap: var(--space-l);
+    gap: clamp(20px, 3vw, 40px);
     list-style: none;
 }
 .nav__links a:not(.btn) {
@@ -428,7 +377,7 @@ main { counter-reset: section; }
     font-size: var(--step--1);
     font-weight: 500;
     letter-spacing: 0.02em;
-    color: var(--ink-mute);
+    color: var(--ink-soft);
     padding-block: 6px;
     border-bottom: 1px solid transparent;
     transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
@@ -448,7 +397,8 @@ main { counter-reset: section; }
     background: none;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
-    padding: 0.5em 1em;
+    min-height: 44px;
+    padding: 0.5em 1.1em;
     font-family: var(--font-body);
     font-size: var(--step--2);
     font-weight: 500;
@@ -458,12 +408,34 @@ main { counter-reset: section; }
     cursor: pointer;
 }
 
+/* Plus drawn from two hairlines so it centres optically at any
+   size; it turns into a close × while the menu is open. */
+.nav__plus {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out);
+}
+.nav__plus::before,
+.nav__plus::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    background: currentColor;
+}
+.nav__plus::before { width: 100%; height: 1.5px; }
+.nav__plus::after  { width: 1.5px; height: 100%; }
+.nav__toggle[aria-expanded="true"] .nav__plus { transform: rotate(45deg); }
+
 /* Full-screen disclosure menu. Anchored to the sticky nav (its
    containing block), so when the bar is stuck at the viewport top
    the panel covers exactly one dynamic viewport (100dvh) below
    it. visibility (not display) keeps the open/close transition
    possible while removing the panel from tab order and the
-   accessibility tree when closed. */
+   accessibility tree when closed. Solid paper, never translucent,
+   so the links read cleanly over anything behind. */
 .nav__panel {
     position: absolute;
     top: 0;
@@ -480,20 +452,6 @@ main { counter-reset: section; }
     overscroll-behavior: contain;
     transition: opacity var(--dur-base) var(--ease-out),
                 visibility 0s linear var(--dur-base);
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav__panel {
-        background: rgba(244, 241, 235, 0.92);
-        -webkit-backdrop-filter: blur(calc(var(--nav-blur) + 4px));
-        backdrop-filter: blur(calc(var(--nav-blur) + 4px));
-    }
-}
-@media (prefers-reduced-transparency: reduce) {
-    .nav__panel {
-        background: var(--paper);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
 }
 .nav.is-open .nav__panel {
     visibility: visible;
@@ -525,18 +483,18 @@ main { counter-reset: section; }
     font-size: var(--step--2);
     font-weight: 500;
     letter-spacing: 0.14em;
-    color: var(--signal);
+    color: var(--signal-text);
 }
 
 /* Scroll lock applied by js/main.js while the menu is open */
 body.nav-open { overflow: hidden; }
 
-@media (max-width: 820px) {
+@media (max-width: 640px) {
     .nav__links { display: none; }
     .nav__toggle { display: inline-flex; }
 }
 /* Belt and braces: the panel only ever belongs to small screens */
-@media (min-width: 821px) {
+@media (min-width: 641px) {
     .nav__panel { display: none; }
 }
 
@@ -558,7 +516,7 @@ body.nav-open { overflow: hidden; }
     color: var(--ink-mute);
 }
 .footer a { border-bottom: 1px solid var(--line-strong); transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
-.footer a:hover { color: var(--signal); border-bottom-color: var(--signal); }
+.footer a:hover { color: var(--signal-text); border-bottom-color: var(--signal); }
 
 /* ── DECK PAGE ── */
 .page-hero {
@@ -677,20 +635,16 @@ body.nav-open { overflow: hidden; }
         <a href="./index.html" class="nav__brand">Luis Howin</a>
         <ul class="nav__links">
             <li><a href="./index.html#work">Work</a></li>
-            <li><a href="./index.html#experiments">Experiments</a></li>
-            <li><a href="./index.html#notes">Notes</a></li>
-            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#labs">Labs</a></li>
             <li><a href="./index.html#contact" class="btn btn--ghost">Contact</a></li>
         </ul>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel">Menu<span class="nav__plus" aria-hidden="true"></span></button>
     </div>
     <div class="nav__panel" id="nav-panel">
         <ul>
             <li><a href="./index.html#work"><span class="nav__num" aria-hidden="true">01</span>Work</a></li>
-            <li><a href="./index.html#experiments"><span class="nav__num" aria-hidden="true">02</span>Experiments</a></li>
-            <li><a href="./index.html#notes"><span class="nav__num" aria-hidden="true">03</span>Notes</a></li>
-            <li><a href="./index.html#about"><span class="nav__num" aria-hidden="true">04</span>About</a></li>
-            <li><a href="./index.html#contact"><span class="nav__num" aria-hidden="true">05</span>Contact</a></li>
+            <li><a href="./index.html#labs"><span class="nav__num" aria-hidden="true">02</span>Labs</a></li>
+            <li><a href="./index.html#contact"><span class="nav__num" aria-hidden="true">03</span>Contact</a></li>
         </ul>
     </div>
 </nav>
@@ -711,7 +665,7 @@ body.nav-open { overflow: hidden; }
                 <li><span class="deck-project__name">Queens of the Dust</span><span class="deck-project__role">Logo design and branding</span></li>
                 <li><span class="deck-project__name">Munch Hub</span><span class="deck-project__role">Flyers and social design</span></li>
         </ul>
-        <a href="./index.html#work" class="deck-back">&larr; Back to work</a>
+        <a href="./index.html#labs" class="deck-back">&larr; Back to labs</a>
     </div>
 </section>
 
@@ -728,8 +682,8 @@ body.nav-open { overflow: hidden; }
 <footer class="footer">
     <div class="container">
         <div class="footer__inner">
-            <span>&copy; 2026 Luis Howin Maina · Nairobi, 01°17′S 036°49′E</span>
-            <span><a href="https://github.com/luishowin" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/luishowin" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://beben.design" target="_blank" rel="noopener">Beben Design</a></span>
+            <span>&copy; 2026 Luis Howin Maina · Nairobi</span>
+            <span><a href="https://github.com/luishowin" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/luishowin" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://bebendesign.com" target="_blank" rel="noopener">Beben Design</a></span>
         </div>
     </div>
 </footer>
