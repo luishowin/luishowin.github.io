@@ -143,6 +143,128 @@
         });
     });
 
+    /* ── Service cards (home only) ────────────────────────────
+       A shape opens the <dialog> beside it. The card starts exactly
+       over the shape, then grows to the centre as it flips. Closing
+       plays the same animations backwards, so it can be interrupted
+       at any point. Without <dialog> the shape stays a link. */
+    Array.prototype.forEach.call(document.querySelectorAll('.shape'), function (shape) {
+        var face = shape.querySelector('a.shape__face');
+        var card = shape.querySelector('dialog.card');
+        if (!face || !card || !card.showModal || !card.animate) return;
+
+        var flip = card.querySelector('.card__flip');
+        var back = card.querySelector('.card__back');
+        var root = document.documentElement;
+        var front, anims = [], closing = false;
+
+        face.setAttribute('role', 'button');
+        face.setAttribute('aria-haspopup', 'dialog');
+
+        var build = function () {
+            var timing = { duration: 650, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'backwards' };
+            if (front) { front.remove(); front = null; }
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return [flip.animate([{ opacity: 0 }, { opacity: 1 }],
+                    { duration: 200, easing: 'ease', fill: 'backwards' })];
+            }
+
+            /* Layout sizes ignore the tilt; the centre is the same either way */
+            var w = face.offsetWidth, h = face.offsetHeight;
+            var W = flip.offsetWidth, H = flip.offsetHeight;
+            var from = face.getBoundingClientRect(), to = card.getBoundingClientRect();
+            var dx = from.left + from.width / 2 - (to.left + to.width / 2);
+            var dy = from.top + from.height / 2 - (to.top + to.height / 2);
+            var sx = w / W, sy = h / H;
+            var style = getComputedStyle(face);
+            var tilt = style.rotate && style.rotate !== 'none' ? style.rotate : '0deg';
+
+            front = document.createElement('div');
+            front.className = 'card__front';
+            front.setAttribute('aria-hidden', 'true');
+            var label = document.createElement('div');
+            label.className = 'shape__face';
+            label.innerHTML = face.innerHTML;
+            label.style.width = w + 'px';
+            label.style.height = h + 'px';
+            label.style.transform = 'scale(' + 1 / sx + ',' + 1 / sy + ')';
+            front.appendChild(label);
+            flip.appendChild(front);
+
+            /* Radii are divided by the scale so a pill starts as a true pill */
+            var radius = style.borderTopLeftRadius;
+            var r = radius.indexOf('%') > 0 ? w / 2 : Math.min(parseFloat(radius), w / 2, h / 2);
+            var radii = [
+                { borderRadius: r / sx + 'px / ' + r / sy + 'px' },
+                { borderRadius: getComputedStyle(back).borderTopLeftRadius }
+            ];
+
+            return [
+                flip.animate([
+                    { transform: 'translate(' + dx + 'px,' + dy + 'px) perspective(1400px) rotate(' + tilt + ') scale(' + sx + ',' + sy + ') rotateY(-180deg)' },
+                    { transform: 'translate(0px,0px) perspective(1400px) rotate(0deg) scale(1,1) rotateY(0deg)' }
+                ], timing),
+                front.animate(radii, timing),
+                back.animate(radii, timing),
+                /* Gone before the stretch shows */
+                label.animate([{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0 }], timing)
+            ];
+        };
+
+        /* Hand back to the shape */
+        var settle = function () {
+            anims.forEach(function (a) { a.onfinish = null; a.cancel(); });
+            card.classList.remove('is-open');
+            root.style.overflow = '';
+            root.style.paddingRight = '';
+            face.style.visibility = '';
+        };
+
+        var close = function () {
+            if (closing || !card.open) return;
+            closing = true;
+            card.classList.remove('is-open');
+            /* Rebuild if it had settled: the window may have been resized */
+            if (anims[0].playState === 'finished') {
+                anims = build();
+                anims.forEach(function (a) { a.finish(); });
+            }
+            anims.forEach(function (a) { a.playbackRate = -1.4; a.play(); });
+            /* The close event fires a frame after the card is gone, so
+               waiting for it to show the shape would flash a gap */
+            anims[0].onfinish = function () { settle(); card.close(); };
+        };
+
+        face.addEventListener('click', function (e) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            if (card.open) return;
+            /* Hold the scrollbar's width so the page doesn't shift */
+            var bar = window.innerWidth - root.clientWidth;
+            root.style.overflow = 'hidden';
+            if (bar) { root.style.paddingRight = bar + 'px'; }
+            closing = false;
+            card.showModal();
+            anims = build();
+            face.style.visibility = 'hidden';
+            card.classList.add('is-open');
+            shape.parentNode.classList.add('is-discovered');
+        });
+        face.addEventListener('keydown', function (e) {
+            if (e.key === ' ') { e.preventDefault(); face.click(); }
+        });
+
+        card.querySelector('.card__close').addEventListener('click', close);
+        /* Only clicks outside the card land on the dialog itself */
+        card.addEventListener('click', function (e) { if (e.target === card) { close(); } });
+        card.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+        card.addEventListener('close', function () {
+            settle(); /* for closes the browser forces, such as a second Esc */
+            face.focus({ preventScroll: true });
+        });
+    });
+
     /* ── Reveal on enter ──────────────────────────────────────── */
     var revealed = document.querySelectorAll('[data-reveal]');
     if (!revealed.length) return;

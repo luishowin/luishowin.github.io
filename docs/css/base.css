@@ -13,8 +13,9 @@
    · ash-white ground, onyx ink, one signal red (#F60041)
    · sharp rectangular geometry everywhere
    · the ONLY rounded elements are pill buttons, plus the
-     coloured service shapes on the home page (index.html)
-   · no gradients, shadows, glow or blur anywhere
+     coloured service shapes and cards on the home page (index.html)
+   · no gradients, shadows or glow; the only blur is the page
+     behind an open service card
    ═══════════════════════════════════════════════════════════════ */
 
 /* ══ SHARED CHROME v2 ══ */
