@@ -12,7 +12,7 @@ It runs on plain HTML/CSS/JS with no framework, no build step and no dependencie
 
 | Page | Purpose |
 |---|---|
-| `docs/index.html` | Home: hero → 01 Work (7 GitHub projects, problem → response) → 02 Labs → 03 Contact |
+| `docs/index.html` | Home: contained hero → service shapes (all link to bebendesign.com) → 01 Featured Work (7 GitHub projects, problem → response) → 02 Labs → 03 Contact |
 | `docs/moto_digital_dash.html` | Case study L·01: embedded motorcycle dashboard HMI |
 | `docs/tw91.html` | Case study L·02: Trek Watch 91 wearable UI (links to live demo) |
 | `docs/watchdemo.html` | Working 128×64 OLED watch-face emulator (standalone, kept as-is) |
@@ -25,8 +25,8 @@ It runs on plain HTML/CSS/JS with no framework, no build step and no dependencie
 - **HTML/CSS/vanilla JS.** No framework, no bundler, no `node_modules`. GitHub Pages serves `/docs` on the default branch.
 - **Shared design system:** [`docs/css/base.css`](docs/css/base.css)
 - **Shared behaviour:** [`docs/js/main.js`](docs/js/main.js): IntersectionObserver reveals, full-screen mobile nav disclosure (focus trap, scroll lock, Escape), scroll-spy
-- **Fonts** (Google Fonts): Cormorant (display/editorial, including the navbar name), Geist (UI/body), IBM Plex Mono (metadata/technical). The brief's "IBM Chivo Mono" doesn't exist; IBM Plex Mono is the repo's long-standing mono.
-- **Palette tokens:** ash white `#F2F2EF`, onyx `#121212`, signal red `--signal: #F60041` (large type, fills, marks) with a text-safe `--signal-text: #C70035` for small text. No gradients, shadows, glow or blur. Sharp corners everywhere; the only pills are buttons.
+- **Fonts** (Google Fonts): Archivo (home page only: service shapes and the outlined Featured Work heading), Cormorant (display/editorial, including the navbar name), Geist (UI/body), IBM Plex Mono (metadata/technical). The brief's "IBM Chivo Mono" doesn't exist; IBM Plex Mono is the repo's long-standing mono.
+- **Palette tokens:** ash white `#F2F2EF`, onyx `#121212`, signal red `--signal: #F60041` (large type, fills, marks) with a text-safe `--signal-text: #C70035` for small text. No gradients, shadows, glow or blur. Sharp corners everywhere; the only exceptions are pill buttons and the coloured service shapes on the home page.
 - **Motion:** opt-in via `[data-reveal]`; transform/opacity only; fully disabled under `prefers-reduced-motion`. Without JavaScript nothing is ever hidden (an inline script adds `.js` to `<html>` to arm the reveal CSS).
 
 ## File map
@@ -68,7 +68,9 @@ Everything is semantic HTML on purpose: content stays crawlable without JS and n
 
 **Add a project or lab:** copy an existing `<article class="archive-row">` block inside its section and update title/problem/response/meta. Link it if there's something real to link to; otherwise say so honestly.
 
-**Swap the hero image:** replace `docs/images/hero-books-{800,1600,2400}.webp` and the `hero-books-1600.jpg` fallback (3:2). Hero type runs in white over a flat black overlay (`.hero::before`, 0.6 desktop / 0.64 mobile); revisit it if the new photo is much darker or lighter. Current photo: Karl Solano on Unsplash, credited in the hero footer; keep a credit with any replacement.
+**Edit the service shapes:** text and links are in the `.shapes` list in `index.html`; size, position, tilt and colour are the `--x --y --w --h --r --fill` values in the inline CSS, with a separate set for phones. Shapes are placed to touch, so moving one means moving its neighbours.
+
+**Swap the hero image:** replace `docs/images/hero-luis-seated-{700,1100,1396}.webp` (transparent background, about 5:3) and update the preload, `width`/`height` and `alt` in `index.html`. Hero text sits above the image on the page ground, so there is no overlay to tune.
 
 **Add a page:** link `css/base.css`, include the inline `.js` snippet from any existing page's `<head>`, reuse the sentinel-free nav/footer markup from `moto_digital_dash.html`, and load `js/main.js` deferred. Add it to `sitemap.xml`. For pages that must render at arbitrary URL depths (like `404.html`), use root-relative paths (`/css/...`).
 

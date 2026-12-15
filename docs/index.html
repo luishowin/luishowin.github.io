@@ -41,14 +41,14 @@
     <link rel="icon" href="./images/icon.webp" type="image/webp" sizes="any">
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
 
-    <!-- Fonts: Cormorant (display) · Geist (UI/body) · IBM Plex Mono (metadata) -->
+    <!-- Fonts: Archivo (shapes, Featured Work) · Cormorant (display) · Geist (UI/body) · IBM Plex Mono (metadata) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800&family=Cormorant:ital,wght@0,500;0,600;1,500&family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <link rel="preload" as="image" type="image/webp"
-          imagesrcset="./images/hero-books-800.webp 800w, ./images/hero-books-1600.webp 1600w, ./images/hero-books-2400.webp 2400w"
-          imagesizes="100vw">
+          imagesrcset="./images/hero-luis-seated-700.webp 700w, ./images/hero-luis-seated-1100.webp 1100w, ./images/hero-luis-seated-1396.webp 1396w"
+          imagesizes="(min-width: 1240px) 913px, 74vw">
     <link rel="stylesheet" href="./css/base.css">
 
     <!-- Schema: Person -->
@@ -101,82 +101,181 @@
            Shared chrome lives in css/base.css; everything here is
            specific to this page's sections. */
 
+        /* Home runs 50px looser between sections than the shared rhythm:
+           25px either side of each boundary, so rules stay centred. */
+        .section { padding-block: calc(var(--space-2xl) + 25px); }
+
         /* ══ HERO ══
-           Photograph under a single flat black layer (no gradient),
-           content on top. The photo is bright (white book covers),
-           so the overlay is set to keep paper-white type ≥4.5:1 over
-           the brightest crop on every breakpoint. */
-        .hero {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: calc(100vh - var(--nav-h));
-            min-height: calc(100svh - var(--nav-h));
-            overflow: hidden;
-            color: var(--paper);
-            background: var(--ink);
-        }
-        .hero__img {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 55% 60%;
-        }
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background: rgba(10, 10, 10, 0.6);
-        }
+           Headline and intro on the page ground, with the cut-out
+           illustration (transparent WebP) centred below at 80% of the
+           container width. */
+        .hero-wrap { padding-top: clamp(28px, 4vw, 52px); }
         .hero__content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: var(--container);
-            margin-inline: auto;
-            padding-inline: var(--gutter);
+            display: grid;
+            gap: var(--space-m);
         }
-        .hero__content {
-            padding-top: clamp(32px, 6vh, 80px);
-            padding-bottom: clamp(48px, 10vh, 112px);
-        }
-        .hero__eyebrow { margin-top: var(--space-l); color: rgba(255, 255, 255, 0.9); }
-        .hero__eyebrow b { color: #fff; font-weight: 600; }
         .hero__title {
-            /* Capped by viewport height so three lines plus the copy
-               below always fit one screen, even on landscape phones. */
-            font-size: min(clamp(3rem, 1.2rem + 7.6vw, 8.6rem), 14vh);
+            font-size: clamp(2.5rem, 1rem + 5.2vw, 6rem);
             line-height: 0.95;
             letter-spacing: -0.015em;
-            color: #fff;
         }
-        .hero__title > span { display: block; }
+        .hero__title > span { display: block; white-space: nowrap; }
         .hero__title .l3 { font-style: italic; }
         .hero__lede {
-            margin-top: var(--space-s);
             max-width: 46ch;
             font-size: var(--step-1);
             line-height: 1.5;
-            color: rgba(255, 255, 255, 0.92);
         }
         .hero__lede a {
-            --banana: #FFE135;
             font-family: var(--font-mono);
             font-size: 0.86em;
             font-weight: 500;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #fff;
-            border-bottom: 2px solid var(--banana);
+            color: var(--ink);
+            border-bottom: 2px solid #FFC31F;
             transition: color var(--dur-fast) var(--ease-out);
         }
-        .hero__lede a:hover { color: var(--banana); }
+        .hero__lede a:hover { color: var(--signal-text); }
+        .hero__img { width: 80%; height: auto; margin: var(--space-l) auto 0; }
+
+        /* ══ SERVICES: a stack of shapes ══
+           Drawn on a stage 100 units wide (1 unit = 1cqw), y up from
+           the floor. --x/--y is a shape's centre, --w/--h its size,
+           --r its tilt. Positions are worked out so shapes really
+           touch: move one and its neighbours need moving too. */
+        .services { padding-top: calc(var(--space-l) + 50px); padding-bottom: 25px; }
+        /* 70% of the content width. --floor stops the labels shrinking
+           below a readable size on tablets and small phones. */
+        .shapes { --floor: 560px; width: max(70%, min(100%, var(--floor))); margin-inline: auto; container-type: inline-size; position: relative; list-style: none; }
+        .shapes::before { content: ""; display: block; height: 31cqw; }
+        .shape {
+            position: absolute;
+            left: calc((var(--x) - var(--w) / 2) * 1cqw);
+            bottom: calc((var(--y) - var(--h) / 2) * 1cqw);
+            width: calc(var(--w) * 1cqw);
+            height: calc(var(--h) * 1cqw);
+            pointer-events: none;
+        }
+        .shapes a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            pointer-events: auto;
+            background: var(--fill);
+            color: var(--ink);
+            rotate: var(--r, 0deg);
+            border-radius: 0;
+            font-family: 'Archivo', var(--font-body);
+            font-size: calc(var(--fs, 2.1) * 1cqw);
+            font-stretch: 125%;
+            font-weight: 800;
+            line-height: 1.05;
+            text-transform: uppercase;
+            transition: translate var(--dur-fast) var(--ease-out);
+        }
+        .shapes .shape--pill a { border-radius: 999px; white-space: nowrap; }
+        .shapes .shape--ai a { border-radius: 50%; flex-direction: column; gap: 0.6em; text-align: center; }
+        .shapes .shape--ai a > span { max-width: 8.5em; }
+        .shapes .shape--ui a { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.6em; padding: 12%; }
+        .shapes .shape--tools a { justify-content: space-between; padding: 0 8%; }
+        .shapes .shape--tools a > span { max-width: 9em; }
+        .shapes .nb { white-space: nowrap; }
+        .shape__icon {
+            flex: none;
+            width: 2em;
+            height: 2em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .shape--ux      { --x: 11.45; --y: 7.73;  --w: 25; --h: 7;  --r: -28deg; --fill: #FF7474; --i: 0; }
+        .shape--ai      { --x: 33.87; --y: 11;    --w: 22; --h: 22; --fill: #FF833B; --i: 1; }
+        .shape--ui      { --x: 59.5;  --y: 10.5;  --w: 21; --h: 21; --fs: 2.7; --fill: #FFC31F; --i: 2; }
+        .shape--tools   { --x: 87;    --y: 7;     --w: 26; --h: 14; --fs: 1.9; --fill: #8FB8FF; --i: 3; }
+        .shape--systems { --x: 17.43; --y: 18.84; --w: 30; --h: 7;  --r: -28deg; --fill: #F7B5D5; --i: 4; }
+        .shape--proto   { --x: 77.8;  --y: 21.62; --w: 29; --h: 7;  --r: 22deg;  --fill: #379E4B; --i: 5; }
+        @media (hover: hover) {
+            .shapes a:hover { translate: 0 -6px; }
+        }
+        @media (max-width: 640px) {
+            .shapes { --floor: 260px; }
+            .shapes::before { height: 109cqw; }
+            .shapes a { font-size: calc(var(--fs, 4.8) * 1cqw); }
+            .shape--tools   { --x: 26;   --y: 17;   --w: 52; --h: 34; --fs: 4.7; }
+            .shape--ai      { --x: 76;   --y: 23;   --w: 46; --h: 46; }
+            .shape--ui      { --x: 24;   --y: 54;   --w: 40; --h: 40; --fs: 6; }
+            .shape--ux      { --x: 69.8; --y: 55.2; --w: 52; --h: 16; --r: 8deg; }
+            .shape--systems { --x: 64.1; --y: 76.2; --w: 66; --h: 16; --r: 17deg; }
+            .shape--proto   { --x: 61.1; --y: 93.8; --w: 56; --h: 16; --r: 17deg; }
+            .shapes .shape--tools a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.5em; }
+        }
+        /* Drop in once; base.css reveal supplies the trigger only */
+        @media (prefers-reduced-motion: no-preference) {
+            .js .shapes[data-reveal] { opacity: 1; transform: none; clip-path: none; transition: none; }
+            .js .shapes .shape { opacity: 0; }
+            .js .shapes.is-revealed .shape {
+                animation: shape-drop 720ms calc(var(--i) * 80ms) both;
+            }
+            @keyframes shape-drop {
+                0%   { opacity: 0; transform: translateY(-22cqw); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+                30%  { opacity: 1; }
+                58%  { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+                76%  { transform: translateY(-1.4cqw); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+                100% { opacity: 1; transform: none; }
+            }
+        }
+
+        /* ══ FEATURED WORK heading ══
+           Archivo is variable, so its glyph contours overlap. Painting
+           the stroke first and the paper fill on top hides the inner
+           half, leaving a clean 1.5px outline. */
+        #work .intro { container-type: inline-size; }
+        .intro .feature {
+            flex: 1 0 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Archivo', var(--font-body);
+            /* One line, edge to edge at every width: sized off the
+               container, with optical margins for the F and k. */
+            font-size: 10.5cqw;
+            margin-inline: -0.05em 0.03em;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+        /* The reveal leaves clip-path: inset(0), which shaves the outline */
+        .js .intro .feature[data-reveal] { clip-path: none; }
+        .feature__word {
+            color: var(--paper);
+            -webkit-text-stroke: 3px var(--ink);
+            paint-order: stroke fill;
+        }
+        .feature__plane {
+            flex: none;
+            width: 2.1em;
+            height: auto;
+            overflow: visible;
+            stroke: var(--ink);
+            stroke-width: 2;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+        }
+        .feature__clouds { stroke-width: 1.2; }
+        @media (prefers-reduced-motion: no-preference) {
+            .feature__flyer { animation: plane-float 5s ease-in-out infinite alternate; }
+            @keyframes plane-float { to { transform: translateY(-7px); } }
+        }
+        @media (max-width: 640px) {
+            .feature__word { -webkit-text-stroke-width: 1.6px; }
+            .feature__plane { stroke-width: 3; }
+            .feature__clouds { stroke-width: 2.4; }
+        }
 
         /* ══ SECTION INTROS ══ */
         .intro {
@@ -237,18 +336,8 @@
         }
 
         /* ══ RESPONSIVE ══ */
-        @media (max-width: 1023px) {
-            .hero__img { object-position: 60% 60%; }
-        }
         @media (max-width: 640px) {
-            .hero__img { object-position: 64% 55%; }
-            .hero::before { background: rgba(10, 10, 10, 0.64); }
             .contact__actions .btn { flex: 1 1 auto; justify-content: center; min-height: 48px; }
-        }
-        /* Short landscape screens: tighten the vertical rhythm */
-        @media (max-height: 520px) and (orientation: landscape) {
-            .hero__content { padding-top: var(--space-m); padding-bottom: var(--space-m); }
-            .hero__lede { display: none; }
         }
     </style>
 </head>
@@ -280,26 +369,47 @@
 <main id="main">
 
     <!-- ═══════════ HERO ═══════════ -->
+    <div class="container hero-wrap">
     <header class="hero">
-        <img class="hero__img"
-             src="./images/hero-books-1600.jpg"
-             srcset="./images/hero-books-800.webp 800w, ./images/hero-books-1600.webp 1600w, ./images/hero-books-2400.webp 2400w"
-             sizes="100vw"
-             width="1600" height="1067"
-             alt="A stack of design books on a sofa, Design for How People Think in the foreground and The Design of Everyday Things behind it."
-             fetchpriority="high" decoding="async">
         <div class="hero__content">
             <h1 class="hero__title" data-reveal>
                 <span class="l1">Make things<span class="dot">.</span></span>
                 <span class="l2">Question things<span class="dot">.</span></span>
                 <span class="l3">Build better ones<span class="dot">.</span></span>
             </h1>
-            <p class="mono hero__eyebrow" data-reveal style="--reveal-delay:90ms"><b>Luis Howin</b> · Designer &amp; builder · Nairobi</p>
-            <p class="hero__lede" data-reveal style="--reveal-delay:180ms">
-                Different problems, solved through design: products, platforms and interfaces, from research to shipped code. Founder of <a href="https://bebendesign.com" target="_blank" rel="noopener">Beben&nbsp;Design</a>.
+            <p class="hero__lede" data-reveal style="--reveal-delay:90ms">
+                Hi, I’m Luis, a designer and builder in Nairobi. I design products, platforms and interfaces, and take them from research to shipped code. I’m also the founder of <a href="https://bebendesign.com" target="_blank" rel="noopener">Beben&nbsp;Design</a>.
             </p>
         </div>
+        <img class="hero__img"
+             src="./images/hero-luis-seated-1100.webp"
+             srcset="./images/hero-luis-seated-700.webp 700w, ./images/hero-luis-seated-1100.webp 1100w, ./images/hero-luis-seated-1396.webp 1396w"
+             sizes="(min-width: 1240px) 913px, 74vw"
+             width="1396" height="847"
+             alt="Illustration of Luis sitting cross-legged in a wire chair, surrounded by potted plants, wooden crates, stacked trunks and a tripod lamp."
+             fetchpriority="high" decoding="async">
     </header>
+    </div>
+
+    <!-- ═══════════ SERVICES ═══════════
+         Every shape links to the studio. Geometry is in the CSS. -->
+    <section class="services container" aria-labelledby="services-h">
+        <h2 class="visually-hidden" id="services-h">What I do</h2>
+        <ul class="shapes" role="list" data-reveal>
+            <li class="shape shape--pill shape--ux"><a href="https://bebendesign.com" target="_blank" rel="noopener">UX Research</a></li>
+            <li class="shape shape--pill shape--systems"><a href="https://bebendesign.com" target="_blank" rel="noopener">Design systems</a></li>
+            <li class="shape shape--ai"><a href="https://bebendesign.com" target="_blank" rel="noopener">
+                <svg class="shape__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M27 13A11.5 11.5 0 0 0 6 10M5 19a11.5 11.5 0 0 0 21 3M6 4v6h6M26 28v-6h-6M16 11l1.4 3.6L21 16l-3.6 1.4L16 21l-1.4-3.6L11 16l3.6-1.4z"/></svg>
+                <span>Fast <span class="nb">AI-driven</span> iteration</span></a></li>
+            <li class="shape shape--ui"><a href="https://bebendesign.com" target="_blank" rel="noopener">
+                <span>UI<br>Design</span>
+                <svg class="shape__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M13 13l15 6-6.5 2.5L19 28zM22 22l6 6M11 3v5M3 11h5M5 5l3.5 3.5M17 5l-2.500 3.500M5 17l3.500-2.500"/></svg></a></li>
+            <li class="shape shape--pill shape--proto"><a href="https://bebendesign.com" target="_blank" rel="noopener">Prototyping</a></li>
+            <li class="shape shape--tools"><a href="https://bebendesign.com" target="_blank" rel="noopener">
+                <span>Intelligent business tools</span>
+                <svg class="shape__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M4 4v24h24M10 23v-6M16 23V12M22 23v-9M9 10l6-5 6 4 7-6"/></svg></a></li>
+        </ul>
+    </section>
 
     <!-- ═══════════ 01 WORK ═══════════
          To add a project: copy one <article class="archive-row">,
@@ -307,7 +417,39 @@
     <section class="section" id="work" aria-labelledby="work-h">
         <div class="container">
             <div class="intro" data-reveal-group>
-                <h2 class="display" id="work-h" data-reveal>Work</h2>
+                <h2 class="feature" id="work-h" data-reveal>
+                    <span class="feature__word">Featured</span>
+                    <svg class="feature__plane" viewBox="0 0 260 190" width="260" height="190" aria-hidden="true">
+                        <g class="feature__clouds" fill="none">
+                            <path d="M14 48h38c5-9-4-16-11-12-3-11-18-11-20 0-8-2-13 6-7 12z"/>
+                            <path d="M200 30h34c4-8-3-14-10-11-3-9-15-9-17 1-7-1-11 5-7 10z"/>
+                            <path d="M206 176h26c3-6-3-11-8-8-2-7-11-7-13 0-5-1-8 4-5 8z"/>
+                            <path d="M22 160l40-9M40 174l26-7"/>
+                        </g>
+                        <g class="feature__flyer">
+                            <path fill="#FFC31F" d="M250 106 78 82l-22 22 60 12z"/>
+                            <path fill="#121212" d="M250 106 96 118l-4 46 22-19z"/>
+                            <!-- pilot -->
+                            <path fill="#fff" d="M112 62 86 54l-24 9 7 5-9 8 28-2 24-3z"/>
+                            <path fill="#8A4B2A" d="M102 112c-4-20 0-38 14-44 12-4 24 2 28 14l4 28z"/>
+                            <path fill="#D98A5B" d="M118 52h16v16c-5 5-12 5-16 0z"/>
+                            <path fill="#D98A5B" d="M113 32h30v10l5 7-5 2c0 9-5 13-13 13-11 0-17-8-17-18z"/>
+                            <path fill="#121212" d="M113 44c5 0 7 3 8 6 5-2 10 2 14 0 3-1 6 0 8 1 0 10-5 15-13 15-11 0-17-9-17-22z"/>
+                            <path fill="none" stroke="#fff" d="M131 57c3 1 5 1 7-1"/>
+                            <path fill="none" d="M136 41h3"/>
+                            <path fill="#E5383B" d="M110 44c-5-20 5-31 18-31 11 0 17 7 17 19l-24 2v12c-3 3-9 2-11-2z"/>
+                            <path fill="none" d="M111 29l34-5"/>
+                            <circle fill="#8FB8FF" cx="139" cy="25" r="6.500"/>
+                            <path fill="#fff" d="M110 63c8 6 22 7 32 2l2 9c-11 6-27 5-36-2z"/>
+                            <path fill="#8A4B2A" d="M134 80c6-4 12-2 15 3l12 12 22-25 10 8-25 33c-4 5-10 5-15 1l-18-16c-5-5-6-12-1-16z"/>
+                            <path fill="#D98A5B" d="M184 71c0-7 3-12 8-15l4-10c2-3 6-2 5 2l-2 8 9-6c4-2 6 2 3 5l-6 5 6 1c4 1 3 5 0 5l-7 1c-2 5-6 9-11 11z"/>
+                            <!-- near wing, in front of the pilot -->
+                            <path fill="#FFC31F" d="M250 106 70 112 24 150z"/>
+                            <path fill="none" d="M250 106 70 112"/>
+                        </g>
+                    </svg>
+                    <span class="feature__word">Work</span>
+                </h2>
                 <p class="sub" data-reveal style="--reveal-delay:100ms">Seven problems, seven answers: a cross-section of projects from GitHub, each a different kind of problem and the design decision that answered it.</p>
             </div>
 
@@ -322,7 +464,7 @@
                             </div>
                         </div>
                         <p class="archive-row__meta"><span>Education</span><span>Game UI</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/lumino/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/lumino/" target="_blank" rel="noopener">Visit <span class="arr">&#8599;</span></a></p>
                     </div>
                 </article>
 
@@ -336,7 +478,7 @@
                             </div>
                         </div>
                         <p class="archive-row__meta"><span>Commerce</span><span>Catalogue</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/avalanche-car-hire-preview/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/avalanche-car-hire-preview/" target="_blank" rel="noopener">Visit <span class="arr">&#8599;</span></a></p>
                     </div>
                 </article>
 
@@ -350,7 +492,7 @@
                             </div>
                         </div>
                         <p class="archive-row__meta"><span>Institution</span><span>Design system</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="https://hernextnetwork.com/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://hernextnetwork.com/" target="_blank" rel="noopener">Visit <span class="arr">&#8599;</span></a></p>
                     </div>
                 </article>
 
@@ -364,7 +506,7 @@
                             </div>
                         </div>
                         <p class="archive-row__meta"><span>Information architecture</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/frontier-moto/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a></p>
+                        <p class="archive-row__cta"><a class="arrow-link" href="https://luishowin.github.io/frontier-moto/" target="_blank" rel="noopener">Visit <span class="arr">&#8599;</span></a></p>
                     </div>
                 </article>
 
@@ -418,7 +560,7 @@
         <div class="container">
             <div class="intro" data-reveal-group>
                 <h2 class="display" id="labs-h" data-reveal>Labs</h2>
-                <p class="sub" data-reveal style="--reveal-delay:100ms">Case studies, live prototypes and the tooling behind them.</p>
+                <p class="sub" data-reveal style="--reveal-delay:100ms">Case studies, working prototypes and the tooling behind them.</p>
             </div>
 
             <div class="archive archive--no-num" data-reveal-group>
@@ -450,7 +592,7 @@
                             <h3 class="archive-row__title"><a class="archive-row__link" href="./watchdemo.html">TRWATCH Emulator</a></h3>
                             <p class="archive-row__desc">The Trek Watch 91 face running in the browser on a 128×64 blue OLED. Buttons, alarms and all.</p>
                         </div>
-                        <p class="archive-row__meta"><span>Simulation</span><span class="status">● Live</span></p>
+                        <p class="archive-row__meta"><span>Simulation</span></p>
                         <p class="archive-row__cta"><a class="arrow-link" href="./watchdemo.html">Run it <span class="arr">&#8594;</span></a></p>
                     </div>
                 </article>
@@ -495,7 +637,6 @@
     <div class="container">
         <div class="footer__inner">
             <span>&copy; 2026 Luis Howin Maina · Nairobi</span>
-            <span class="footer__credit">Hero photo by <a href="https://unsplash.com/@karlsolano?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Karl Solano</a> on <a href="https://unsplash.com/photos/white-and-green-labeled-book-TIdPQxsAKmM?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></span><!-- /credit -->
             <span><a href="https://github.com/luishowin" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/luishowin" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://bebendesign.com" target="_blank" rel="noopener">Beben Design</a></span>
         </div>
     </div>

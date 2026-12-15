@@ -12,7 +12,8 @@
    Design language:
    · ash-white ground, onyx ink, one signal red (#F60041)
    · sharp rectangular geometry everywhere
-   · the ONLY rounded elements are pill buttons
+   · the ONLY rounded elements are pill buttons, plus the
+     coloured service shapes on the home page (index.html)
    · no gradients, shadows, glow or blur anywhere
    ═══════════════════════════════════════════════════════════════ */
 
@@ -561,7 +562,6 @@ body.nav-open { overflow: hidden; }
     flex-wrap: wrap;
     gap: var(--space-3xs) var(--space-s);
 }
-.archive-row__meta .status { color: var(--signal-text); }
 .archive-row__cta { justify-self: end; white-space: nowrap; }
 /* Rows without a number column (Labs) */
 @media (min-width: 1024px) {
