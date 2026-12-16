@@ -14,8 +14,9 @@
    · sharp rectangular geometry everywhere
    · the ONLY rounded elements are pill buttons, plus the
      coloured service shapes and cards on the home page (index.html)
-   · no gradients, shadows or glow; the only blur is the page
-     behind an open service card
+   · no gradients, shadows or glow; the only blurs are the page
+     behind an open service card and the cogs behind the contact
+     section's ghost button
    ═══════════════════════════════════════════════════════════════ */
 
 /* ══ SHARED CHROME v2 ══ */
@@ -369,8 +370,11 @@ main { counter-reset: section; }
     margin: auto;
     background: currentColor;
 }
-.nav__plus::before { width: 100%; height: 1.5px; }
-.nav__plus::after  { width: 1.5px; height: 100%; }
+/* Same bar twice, one turned: both strokes then round to the same
+   thickness at any zoom or pixel ratio */
+.nav__plus::before,
+.nav__plus::after { width: 100%; height: 2px; }
+.nav__plus::after { transform: rotate(90deg); }
 .nav__toggle[aria-expanded="true"] .nav__plus { transform: rotate(45deg); }
 
 /* Full-screen disclosure menu. Anchored to the sticky nav (its

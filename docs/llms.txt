@@ -25,7 +25,6 @@ Nairobi, Kenya (01°17′S 036°49′E, UTC+3)
 
 - **Lumino** (https://luishowin.github.io/lumino/): STEM learning adventure where knowledge becomes a tool.
 - **Avalanche Car Hire** (https://luishowin.github.io/avalanche-car-hire-preview/): browsable vehicle and rate catalogue.
-- **HerNext Network** (https://hernextnetwork.com/): multi-page institutional site on a gold/amber design system.
 - **Frontier Moto** (https://luishowin.github.io/frontier-moto/): rider knowledge base for East Africa.
 - **Battmon** (https://github.com/luishowin/battmon): native GNOME battery history and health monitor.
 - **Ida** (https://github.com/luishowin/ida): keyboard-first find / launch / ask surface for GNOME.
@@ -34,8 +33,8 @@ Nairobi, Kenya (01°17′S 036°49′E, UTC+3)
 ## Labs
 
 - **Moto Digital Dash** (`/moto_digital_dash.html`): glanceable motorcycle dashboard UI for a 4-inch circular OLED on ESP32.
-- **Trek Watch 91** (`/tw91.html`): text-first wearable interface, crown plus two buttons, no touch.
-- **TRWATCH emulator** (`/watchdemo.html`): 128x64 blue-OLED watch face running in the browser.
+- **Essential Watch** (`/tw91.html`): text-first wearable interface, crown plus two buttons, no touch.
+- **Essential Watch emulator** (`/watchdemo.html`): 128x64 blue-OLED watch face running in the browser.
 - **Branding & Print** (`/portfolio.html`): seven identities, rebuilt from a Figma frame by a Node pipeline.
 
 ## Links

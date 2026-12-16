@@ -420,6 +420,32 @@
 
         /* ══ CONTACT ══ */
         .contact { background: #E8E8E5; color: var(--ink-soft); border-top: 1px solid var(--line); }
+        /* Cogs: --m is the width of one tooth module, so a cog with n teeth has
+           pitch radius n/2 modules. --x/--y are centres in modules from the
+           anchor; period scales with n, which keeps the teeth meshed. */
+        .contact { overflow: hidden; }
+        .contact > .container { position: relative; }
+        .cogs {
+            --m: clamp(17px, 1.75vw, 28px);
+            position: absolute;
+            left: 86%;
+            top: 42%;
+            pointer-events: none;
+        }
+        .cog {
+            --d: calc((var(--n) + 2) * var(--m));
+            position: absolute;
+            width: var(--d);
+            height: var(--d);
+            left: calc(var(--x) * var(--m) - var(--d) / 2);
+            top: calc(var(--y) * var(--m) - var(--d) / 2);
+            fill: #DEDEDA;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .cog { animation: cog-turn calc(var(--n) * 3.75s) linear infinite; }
+            .cog--rev { animation-direction: reverse; }
+            @keyframes cog-turn { to { transform: rotate(360deg); } }
+        }
         .contact__title {
             font-size: clamp(2.8rem, 1rem + 6.6vw, 7.4rem);
             line-height: 0.98;
@@ -435,14 +461,21 @@
             gap: var(--space-s);
             flex-wrap: wrap;
         }
-        .contact .btn--primary { background: var(--signal); border-color: var(--signal); color: #fff; font-weight: 600; }
+        .contact .btn--primary { background: #FFE135; border-color: #2A428C; color: var(--ink); font-weight: 600; }
         .contact .btn--primary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+        /* Frosts the cogs turning behind it */
+        .contact .btn--ghost {
+            background: rgba(232, 232, 229, 0.4);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+        /* The reveal's leftover clip-path would hide the cogs from the blur */
+        .js .contact__actions[data-reveal].is-revealed { clip-path: none; }
         .copy-btn { font-family: var(--font-body); }
         .btn__arr { display: inline-block; transition: transform var(--dur-fast) var(--ease-out); }
         .btn:hover .btn__arr { transform: translate(2px, -2px); }
         .copy-btn__icon { font-size: 1.05em; line-height: 1; }
-        .copy-btn.is-copied,
-        .copy-btn.is-copied:hover { background: var(--ink); border-color: var(--ink); }
+        .contact .copy-btn.is-copied { background: var(--ink); border-color: var(--ink); color: #fff; }
         .visually-hidden {
             position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
             overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -450,6 +483,7 @@
 
         /* ══ RESPONSIVE ══ */
         @media (max-width: 640px) {
+            .cogs { --m: 13px; left: 92%; top: 50%; }
             .contact__actions .btn { flex: 1 1 auto; justify-content: center; min-height: 48px; }
         }
     </style>
@@ -672,20 +706,6 @@
                 <article class="archive-row" data-reveal>
                     <div class="archive-row__inner">
                         <div class="archive-row__body">
-                            <h3 class="archive-row__title"><a class="archive-row__link" href="https://hernextnetwork.com/" target="_blank" rel="noopener">HerNext Network</a></h3>
-                            <div class="pr">
-                                <p><b>Problem</b>A Pan-African institution with many programmes and no single front door.</p>
-                                <p><b>Response</b>A multi-page site on a gold and amber design system, built to grow programme by programme.</p>
-                            </div>
-                        </div>
-                        <p class="archive-row__meta"><span>Institution</span><span>Design system</span></p>
-                        <p class="archive-row__cta"><a class="arrow-link" href="https://hernextnetwork.com/" target="_blank" rel="noopener">Visit <span class="arr">&#8599;</span></a></p>
-                    </div>
-                </article>
-
-                <article class="archive-row" data-reveal>
-                    <div class="archive-row__inner">
-                        <div class="archive-row__body">
                             <h3 class="archive-row__title"><a class="archive-row__link" href="https://luishowin.github.io/frontier-moto/" target="_blank" rel="noopener">Frontier Moto</a></h3>
                             <div class="pr">
                                 <p><b>Problem</b>Riding knowledge in East Africa lives in group chats and memory.</p>
@@ -765,7 +785,7 @@
                 <article class="archive-row" data-reveal>
                     <div class="archive-row__inner">
                         <div class="archive-row__body">
-                            <h3 class="archive-row__title"><a class="archive-row__link" href="./tw91.html">Trek Watch 91</a></h3>
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="./tw91.html">Essential Watch</a></h3>
                             <p class="archive-row__desc">A text-first hiking-watch interface: a crown, two buttons and nine actions you can find without looking.</p>
                         </div>
                         <p class="archive-row__meta"><span>Wearable UI</span><span>Case study</span></p>
@@ -776,8 +796,8 @@
                 <article class="archive-row" data-reveal>
                     <div class="archive-row__inner">
                         <div class="archive-row__body">
-                            <h3 class="archive-row__title"><a class="archive-row__link" href="./watchdemo.html">TRWATCH Emulator</a></h3>
-                            <p class="archive-row__desc">The Trek Watch 91 face running in the browser on a 128×64 blue OLED. Buttons, alarms and all.</p>
+                            <h3 class="archive-row__title"><a class="archive-row__link" href="./watchdemo.html">Essential Watch Emulator</a></h3>
+                            <p class="archive-row__desc">The Essential Watch face running in the browser on a 128×64 blue OLED. Buttons, alarms and all.</p>
                         </div>
                         <p class="archive-row__meta"><span>Simulation</span></p>
                         <p class="archive-row__cta"><a class="arrow-link" href="./watchdemo.html">Run it <span class="arr">&#8594;</span></a></p>
@@ -800,6 +820,12 @@
 
     <!-- ═══════════ 03 CONTACT ═══════════ -->
     <section class="section contact" id="contact" aria-labelledby="contact-h">
+        <!-- Decorative: three meshing cogs, tooth phase baked into each path -->
+        <div class="cogs" aria-hidden="true">
+            <svg class="cog" style="--n:24; --x:0.00; --y:0.00" viewBox="-13 -13 26 26"><path fill-rule="evenodd" d="M10.96 -0.95L12.84 -0.54L12.84 0.54L10.96 0.95L10.83 1.92L12.54 2.80L12.26 3.84L10.34 3.75L9.97 4.66L11.39 5.95L10.85 6.89L9.02 6.30L8.42 7.08L9.46 8.70L8.70 9.46L7.08 8.42L6.30 9.02L6.89 10.85L5.95 11.39L4.66 9.97L3.75 10.34L3.84 12.26L2.80 12.54L1.92 10.83L0.95 10.96L0.54 12.84L-0.54 12.84L-0.95 10.96L-1.92 10.83L-2.80 12.54L-3.84 12.26L-3.75 10.34L-4.66 9.97L-5.95 11.39L-6.89 10.85L-6.30 9.02L-7.08 8.42L-8.70 9.46L-9.46 8.70L-8.42 7.08L-9.02 6.30L-10.85 6.89L-11.39 5.95L-9.97 4.66L-10.34 3.75L-12.26 3.84L-12.54 2.80L-10.83 1.92L-10.96 0.95L-12.84 0.54L-12.84 -0.54L-10.96 -0.95L-10.83 -1.92L-12.54 -2.80L-12.26 -3.84L-10.34 -3.75L-9.97 -4.66L-11.39 -5.95L-10.85 -6.89L-9.02 -6.30L-8.42 -7.08L-9.46 -8.70L-8.70 -9.46L-7.08 -8.42L-6.30 -9.02L-6.89 -10.85L-5.95 -11.39L-4.66 -9.97L-3.75 -10.34L-3.84 -12.26L-2.80 -12.54L-1.92 -10.83L-0.95 -10.96L-0.54 -12.84L0.54 -12.84L0.95 -10.96L1.92 -10.83L2.80 -12.54L3.84 -12.26L3.75 -10.34L4.66 -9.97L5.95 -11.39L6.89 -10.85L6.30 -9.02L7.08 -8.42L8.70 -9.46L9.46 -8.70L8.42 -7.08L9.02 -6.30L10.85 -6.89L11.39 -5.95L9.97 -4.66L10.34 -3.75L12.26 -3.84L12.54 -2.80L10.83 -1.92ZM-2.04 0.00a2.04 2.04 0 1 0 4.08 0a2.04 2.04 0 1 0 -4.08 0ZM4.02 0.00a2.22 2.22 0 1 0 4.44 0a2.22 2.22 0 1 0 -4.44 0ZM0.90 5.40a2.22 2.22 0 1 0 4.44 0a2.22 2.22 0 1 0 -4.44 0ZM-5.34 5.40a2.22 2.22 0 1 0 4.44 0a2.22 2.22 0 1 0 -4.44 0ZM-8.46 0.00a2.22 2.22 0 1 0 4.44 0a2.22 2.22 0 1 0 -4.44 0ZM-5.34 -5.40a2.22 2.22 0 1 0 4.44 0a2.22 2.22 0 1 0 -4.44 0ZM0.90 -5.40a2.22 2.22 0 1 0 4.44 0a2.22 2.22 0 1 0 -4.44 0Z"/></svg>
+            <svg class="cog cog--rev" style="--n:14; --x:-16.11; --y:10.07" viewBox="-8 -8 16 16"><path fill-rule="evenodd" d="M-5.62 -2.09L-7.13 -3.29L-6.59 -4.27L-4.77 -3.64L-4.16 -4.32L-5.00 -6.05L-4.08 -6.71L-2.72 -5.35L-1.87 -5.70L-1.88 -7.62L-0.77 -7.81L-0.13 -6.00L0.78 -5.95L1.62 -7.68L2.70 -7.37L2.49 -5.46L3.29 -5.02L4.79 -6.22L5.63 -5.47L4.61 -3.84L5.14 -3.10L7.01 -3.53L7.45 -2.49L5.82 -1.46L5.97 -0.56L7.85 -0.13L7.79 0.99L5.88 1.21L5.62 2.09L7.13 3.29L6.59 4.27L4.77 3.64L4.16 4.32L5.00 6.05L4.08 6.71L2.72 5.35L1.87 5.70L1.88 7.62L0.77 7.81L0.13 6.00L-0.78 5.95L-1.62 7.68L-2.70 7.37L-2.49 5.46L-3.29 5.02L-4.79 6.22L-5.63 5.47L-4.61 3.84L-5.14 3.10L-7.01 3.53L-7.45 2.49L-5.82 1.46L-5.97 0.56L-7.85 0.13L-7.79 -0.99L-5.88 -1.21ZM-1.19 0.00a1.19 1.19 0 1 0 2.38 0a1.19 1.19 0 1 0 -2.38 0ZM-4.48 -1.76a1.29 1.29 0 1 0 2.59 0a1.29 1.29 0 1 0 -2.59 0ZM-0.61 -3.57a1.29 1.29 0 1 0 2.59 0a1.29 1.29 0 1 0 -2.59 0ZM2.32 -0.45a1.29 1.29 0 1 0 2.59 0a1.29 1.29 0 1 0 -2.59 0ZM0.25 3.30a1.29 1.29 0 1 0 2.59 0a1.29 1.29 0 1 0 -2.59 0ZM-3.95 2.49a1.29 1.29 0 1 0 2.59 0a1.29 1.29 0 1 0 -2.59 0Z"/></svg>
+            <svg class="cog" style="--n:10; --x:-10.48; --y:20.66" viewBox="-6 -6 12 12"><path fill-rule="evenodd" d="M-2.95 -2.70L-3.87 -4.39L-2.91 -5.07L-1.61 -3.66L-0.80 -3.92L-0.55 -5.82L0.63 -5.82L0.85 -3.91L1.66 -3.64L2.98 -5.03L3.93 -4.34L2.99 -2.66L3.48 -1.97L5.37 -2.32L5.73 -1.20L3.98 -0.40L3.97 0.45L5.71 1.28L5.34 2.39L3.45 2.02L2.95 2.70L3.87 4.39L2.91 5.07L1.61 3.66L0.80 3.92L0.55 5.82L-0.63 5.82L-0.85 3.91L-1.66 3.64L-2.98 5.03L-3.93 4.34L-2.99 2.66L-3.48 1.97L-5.37 2.32L-5.73 1.20L-3.98 0.40L-3.97 -0.45L-5.71 -1.28L-5.34 -2.39L-3.45 -2.02ZM-0.85 0.00a0.85 0.85 0 1 0 1.70 0a0.85 0.85 0 1 0 -1.70 0ZM-2.44 -2.11a0.93 0.93 0 1 0 1.85 0a0.93 0.93 0 1 0 -1.85 0ZM1.19 -1.51a0.93 0.93 0 1 0 1.85 0a0.93 0.93 0 1 0 -1.85 0ZM0.59 2.11a0.93 0.93 0 1 0 1.85 0a0.93 0.93 0 1 0 -1.85 0ZM-3.04 1.51a0.93 0.93 0 1 0 1.85 0a0.93 0.93 0 1 0 -1.85 0Z"/></svg>
+        </div>
         <div class="container">
             <h2 class="display contact__title" id="contact-h" data-reveal>Got a stubborn problem? <em>Good.</em></h2>
             <p class="contact__body" data-reveal style="--reveal-delay:100ms">

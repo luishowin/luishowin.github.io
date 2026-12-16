@@ -14,7 +14,7 @@ It runs on plain HTML/CSS/JS with no framework, no build step and no dependencie
 |---|---|
 | `docs/index.html` | Home: contained hero → service shapes (each flips open into a card that links to bebendesign.com) → 01 Featured Work (7 GitHub projects, problem → response) → 02 Labs → 03 Contact |
 | `docs/moto_digital_dash.html` | Case study L·01: embedded motorcycle dashboard HMI |
-| `docs/tw91.html` | Case study L·02: Trek Watch 91 wearable UI (links to live demo) |
+| `docs/tw91.html` | Case study L·02: Essential Watch wearable UI (links to live demo) |
 | `docs/watchdemo.html` | Working 128×64 OLED watch-face emulator (standalone, kept as-is) |
 | `docs/portfolio.html` | Graphic-design deck: **generated**, never hand-edit |
 | `docs/404.html` | Not-found page (GitHub Pages picks it up automatically) |
